@@ -7,12 +7,19 @@
 - `apps/web-chat/AGENTS.md`：web-chat 的 toast、下拉选择等组件约定。
 - `apps/web/eg.design.md` 是另一个项目（像素风）的样例，与本项目风格无关。
 
-## 取向
+## 风格落地
 
-- **安静**：灰阶为主，靠字重、字号和留白分层级。
-- **少线条**：分组优先用留白，其次用浅底色，最后才用细边框。
-- **结论在前**：每块先给结论（一个数字或一句话），细节折叠或点进去看（渐进式披露）。
-- **数字胜过句子**：能用「3/5」「88%」表达的，不写成一句话。
+**Vercel / Geist 风（默认）**，已在黄金测试集页验证（web-chat `modules/collab-skills/golden/GoldenSkillPageVercel.tsx`）：
+
+- **结论区**：超大数字（如通过率 `text-7xl font-semibold tracking-tight tabular-nums`）+ 旁边「小圆点 + 一个词」的状态（全部通过 / 1 条有错），下一行一句对比（比 v56 已发布 ↑3.3 个点 · 1 条变好）。
+- **元信息**：等宽小字（`font-mono text-xs`）排成两行网格，标签用 `text-muted-foreground`，不加分隔线。
+- **全貌一行**：能浓缩的就浓缩成一行小格子或圆点（如每条检查项一格），点格子跳到对应明细。
+- **明细**：问题在前并展开，全对的每项一行；历史记录收进页头的「历史」下拉。
+- 页头标题 `tracking-tight`，整体靠留白分组，灰阶为主。
+
+**编辑式（Editorial，阅读类页面）**：强标题层级（大标题、清楚的小节标题）、正文行宽适中（约 65 字符）、段落间距宽、引用和要点用字号与留白区分而不是框；像一篇排版好的文章。
+
+两者共同遵守 SKILL.md 里的固定偏好。
 
 ## 颜色
 
@@ -29,7 +36,7 @@
 
 **web**（`apps/web/src/styles/globals.css`，暗色是 `[data-theme='dark']`）：底色用 `--surface-quiet / --surface-hover / --surface-selected`、`--panel-subtle`；文字用 `--text-primary/secondary/muted`；描边按 `apps/web/AGENTS.md` 走 `--shadow-border*` 与 `--border-selected`。
 
-**语义色**：只用于状态，且旁边有文字或图标。web-chat 没有语义 token，用 `emerald-600 dark:text-emerald-400`（通过）、`amber-600 dark:text-amber-400`（警告、有错）、`text-destructive`（失败）；web 用 `--success-color / --warning-color / --danger-color`。色块用 `/10` 透明底，如 `bg-amber-500/10`。
+**状态色**：正常用灰阶（如状态点 `bg-zinc-400 dark:bg-zinc-500`）；出问题只用一种警示色琥珀（`text-amber-600 dark:text-amber-400`，色块 `bg-amber-500/10`）；变好用 `font-semibold` 加 ↑，不用绿色。危险操作按钮也用琥珀或中性色。web 的 `--warning-color` 对应琥珀。
 
 ## 线条与容器
 
@@ -83,8 +90,8 @@ web-chat 常用写法（字号不超过 4 级）：
 
 ## 参考页面
 
-- web-chat 技能管理：`/collaborative-creation/skills`（`apps/web-chat/src/modules/collab-skills/CollabSkillLibrary.tsx`）。注意它的卡片还带边框，新页面按「线条与容器」去掉。
-- web 我的作品：`/works`（`apps/web/src/pages/WorksPreviewPage.vue`）。
+- **黄金测试集页（Vercel 风，验证过）**：web-chat `/collaborative-creation/skills/golden/<技能名>`，代码 `apps/web-chat/src/modules/collab-skills/golden/`。
+- web-chat 技能管理、web 我的作品是旧写法（卡片带边框），只参考组件用法，不参考视觉。
 
 ## 页面套路
 

@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>网页风格预览 · 测试集样本</title>
+<style>
+:root{
+  --f-sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:"SF Mono",ui-monospace,Menlo,Consolas,"PingFang SC",monospace;
+  --f-serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+  --f-helv:"Helvetica Neue",Helvetica,Arial,"PingFang SC",sans-serif;
+  --f-round:"Arial Rounded MT Bold","SF Pro Rounded",-apple-system,"PingFang SC",sans-serif;
+
+  --pg-bg:#f4f4f5;--pg-fg:#18181b;--pg-mut:#71717a;--pg-card:#fff;--pg-line:#e4e4e7;--pg-chip:#e9e9ec;--pg-warn:#a15c07;
+  color-scheme:light;
+}
+html.dark{--pg-bg:#0c0c0e;--pg-fg:#f4f4f5;--pg-mut:#a1a1aa;--pg-card:#17171a;--pg-line:#27272a;--pg-chip:#232327;--pg-warn:#e7b25a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg-bg);color:var(--pg-fg);font:14px/1.55 var(--f-sys);-webkit-font-smoothing:antialiased}
+.pg-wrap{max-width:1300px;margin:0 auto;padding:36px 24px 48px}
+.pg-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+.pg-head h1{margin:0;font-size:26px;letter-spacing:-.02em;font-weight:700}
+.pg-head p{margin:6px 0 0;color:var(--pg-mut);max-width:62ch}
+.pg-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg-chip{border:0;background:var(--pg-chip);color:var(--pg-fg);font:500 13px var(--f-sys);height:32px;padding:0 14px;border-radius:999px;cursor:pointer}
+.pg-chip[aria-pressed="true"]{background:var(--pg-fg);color:var(--pg-bg)}
+.pg-theme{border:0;background:var(--pg-card);color:var(--pg-fg);font:500 13px var(--f-sys);height:32px;padding:0 12px 0 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 1px var(--pg-line)}
+.pg-theme i{width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,var(--pg-fg) 50%,transparent 50%);box-shadow:0 0 0 1.5px var(--pg-fg)}
+.pg-sep{width:1px;height:20px;background:var(--pg-line);margin:0 4px}
+:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+.pg-group{margin-top:34px}
+.pg-group>h2{font-size:15px;font-weight:600;margin:0 0 4px}
+.pg-group>p{margin:0 0 14px;color:var(--pg-mut);font-size:13px}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,600px),1fr));gap:18px}
+.pg-tile{background:var(--pg-card);border-radius:14px;padding:16px 16px 18px;cursor:zoom-in;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pg-tile:hover .pg-frame{box-shadow:0 0 0 2px var(--pg-fg)}
+.pg-th{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.pg-th h3{margin:0;font-size:16px;font-weight:650;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.pg-th h3 small{font-size:12px;font-weight:450;color:var(--pg-mut)}
+.pg-feat{margin:3px 0 0;font-size:13px;color:var(--pg-mut)}
+.pg-fit{flex:none;font-size:12px;font-weight:600;height:24px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;background:var(--pg-chip)}
+.pg-meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--pg-mut)}
+.pg-meta .c{color:var(--pg-warn)}
+.pg-frame{display:flex;justify-content:center;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--pg-line);transition:box-shadow .15s}
+.pg-foot{margin-top:44px;color:var(--pg-mut);font-size:12px;max-width:80ch}
+.pg-ov{position:fixed;inset:0;z-index:50;background:rgba(9,9,11,.72);overflow:auto;padding:28px 16px}
+.pg-ovbox{margin:0 auto;width:max-content;max-width:100%}
+.pg-ovhd{display:flex;justify-content:space-between;align-items:center;gap:16px;color:#fafafa;margin-bottom:12px}
+.pg-ovhd b{font-size:16px}
+.pg-ovhd span{color:#a1a1aa;font-size:13px;margin-left:10px}
+.pg-ovhd button{border:0;background:#fafafa;color:#09090b;font:600 13px var(--f-sys);height:32px;padding:0 14px;border-radius:999px;cursor:pointer}
+.pg-stage{border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.pg-frame{transition:none}}
+
+/* ================= mock base ================= */
+.mock{width:560px;height:460px;overflow:hidden;position:relative;text-align:left;flex:none;-webkit-font-smoothing:antialiased}
+.mock *,.mock *::before,.mock *::after{box-sizing:border-box;margin:0;padding:0}
+.mock button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;white-space:nowrap}
+.mock svg{display:block;flex:none;width:16px;height:16px}
+.mock table{border-collapse:collapse}
+
+/* ================= 1 shadcn ================= */
+.s-shad{--bg:#fff;--fg:#09090b;--mut:#71717a;--bd:#e4e4e7;--sec:#f4f4f5;--pri:#18181b;--prif:#fafafa;background:var(--bg);color:var(--fg);font:14px/1.45 var(--f-sys);padding:16px}
+.dark .s-shad{--bg:#09090b;--fg:#fafafa;--mut:#a1a1aa;--bd:#27272a;--sec:#27272a;--pri:#fafafa;--prif:#18181b}
+.s-shad .card{border:1px solid var(--bd);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:18px 20px;height:100%}
+.s-shad .hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.s-shad .ttl{font-weight:600;font-size:16px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.s-shad .badge{font-size:12px;font-weight:600;background:var(--sec);border-radius:6px;padding:1px 8px;line-height:20px}
+.s-shad .desc{color:var(--mut);font-size:13px;margin-top:3px}
+.s-shad .acts{display:flex;gap:8px}
+.s-shad .btn{height:34px;padding:0 13px;border-radius:6px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.s-shad .btn svg{width:14px;height:14px}
+.s-shad .btn.ol{border:1px solid var(--bd);background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.s-shad .btn.pr{background:var(--pri);color:var(--prif)}
+.s-shad .stat{display:flex;align-items:center;gap:14px;margin:14px 0 14px}
+.s-shad .num{font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.s-shad .mut{color:var(--mut)}
+.s-shad .sep{height:1px;background:var(--bd)}
+.s-shad .lbl{font-size:12px;font-weight:500;color:var(--mut);margin:12px 0 6px}
+.s-shad .chk{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.s-shad .sm{font-size:12px}
+.s-shad .chkt{font-weight:500;font-size:13.5px}
+.s-shad .sc{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.s-shad .sc svg{width:13px;height:13px;color:var(--mut)}
+.s-shad .alert{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:16px 1fr;gap:10px;margin-top:10px;font-size:13px}
+.s-shad .alert svg{margin-top:2px}
+.s-shad .at{font-weight:500;line-height:1.3;margin-bottom:3px}
+.s-shad .ad{color:var(--mut);line-height:1.6}
+.s-shad code{font-family:var(--f-mono);font-size:11.5px;color:var(--fg);background:var(--sec);padding:1px 4px;border-radius:4px}
+.s-shad .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.s-shad .row{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+
+/* ================= 2 Vercel ================= */
+.s-vc{--bg:#fff;--bg2:#fafafa;--fg:#171717;--mut:#666;--mut2:#a8a8a8;--bd:#ebebeb;--bda:rgba(0,0,0,.08);--btn:#171717;--btnf:#fff;--ok:#45a557;--eb:#fff0f0;--ef:#cb2a2f;--ed:#ffd2d2;background:var(--bg2);color:var(--fg);font:13px/1.5 var(--f-sys)}
+.dark .s-vc{--bg:#0a0a0a;--bg2:#000;--fg:#ededed;--mut:#a1a1a1;--mut2:#454545;--bd:#1f1f1f;--bda:rgba(255,255,255,.14);--btn:#ededed;--btnf:#0a0a0a;--ok:#62c073;--eb:#2a1314;--ef:#ff6166;--ed:#4d1d20}
+.s-vc .top{height:40px;display:flex;align-items:center;gap:9px;padding:0 16px;background:var(--bg)}
+.s-vc .logo{width:17px;height:15px}
+.s-vc .sl{color:var(--mut2);font-size:20px;font-weight:200;transform:skewX(-12deg)}
+.s-vc .av{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#ffb2d1,#7b61ff 60%,#00c2ff)}
+.s-vc .plan{font-size:11px;font-weight:500;background:var(--bd);border-radius:999px;padding:0 7px;line-height:18px}
+.s-vc .sp{flex:1}
+.s-vc .tx{color:var(--mut);font-size:13px}
+.s-vc .tabs{display:flex;gap:2px;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--bd);height:34px;align-items:flex-end}
+.s-vc .tabs span{padding:0 8px 9px;color:var(--mut);position:relative}
+.s-vc .tabs .on{color:var(--fg)}
+.s-vc .tabs .on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--fg)}
+.s-vc .body{padding:12px 20px}
+.s-vc .th{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.s-vc h1{font-size:22px;font-weight:600;letter-spacing:-.035em;display:flex;align-items:baseline;gap:10px}
+.s-vc h1 span{font:400 12px var(--f-mono);color:var(--mut);letter-spacing:0}
+.s-vc .acts{display:flex;gap:8px}
+.s-vc .btn{height:32px;padding:0 12px;border-radius:6px;font-weight:500}
+.s-vc .btn.sec{background:var(--bg);box-shadow:0 0 0 1px var(--bda)}
+.s-vc .btn.pri{background:var(--btn);color:var(--btnf)}
+.s-vc .card{background:var(--bg);border-radius:8px;box-shadow:0 0 0 1px var(--bda),0 2px 2px rgba(0,0,0,.04)}
+.s-vc .meta{display:grid;grid-template-columns:1fr 1fr 1.2fr 1.1fr;padding:12px 16px}
+.s-vc .k{color:var(--mut);font-size:12px;margin-bottom:2px}
+.s-vc .v{font-weight:500;display:flex;align-items:center;gap:6px}
+.s-vc .dot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.s-vc .mono{font-family:var(--f-mono);font-size:12.5px}
+.s-vc .sect{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;margin:10px 0 6px}
+.s-vc .sect span{font-size:12px;font-weight:400;color:var(--mut)}
+.s-vc .it{display:flex;justify-content:space-between;gap:16px;padding:8px 14px;align-items:center}
+.s-vc .s{color:var(--mut);font-size:12px}
+.s-vc .t{font-weight:500}
+.s-vc .diff{font:12px var(--f-mono);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.s-vc .diff .o{color:var(--mut)}
+.s-vc .note{margin:0 10px 10px;border-radius:6px;padding:8px 10px;background:var(--eb);color:var(--ef);border:1px solid var(--ed);display:grid;grid-template-columns:16px 1fr;gap:8px;font-size:12.5px;line-height:1.5}
+.s-vc .note svg{margin-top:1px}
+.s-vc .q{font:11px/1.5 var(--f-mono);color:var(--fg);margin-top:2px}
+.s-vc .pass{display:grid;grid-template-columns:1fr 1fr}
+.s-vc .pr{display:flex;align-items:center;gap:8px;padding:6px 14px}
+.s-vc .pr:nth-child(2n){box-shadow:inset 1px 0 0 var(--bd)}
+.s-vc .pr:nth-child(n+3){border-top:1px solid var(--bd)}
+.s-vc .pr svg{width:14px;height:14px;color:var(--mut)}
+.s-vc .pr .mono{margin-left:auto;color:var(--mut)}
+
+/* ================= 3 Linear ================= */
+.s-ln{--sb:#f4f4f6;--bg:#fdfdfd;--fg:#1b1c1f;--fg2:#3c3e44;--mut:#6b6f76;--mut3:#a0a3a9;--bd:#e9e9ec;--grp:#f6f6f8;--hov:#e8e8ec;--acc:#5e6ad2;--knock:#fdfdfd;display:flex;background:var(--sb);color:var(--fg);font:13px/1.4 var(--f-sys);padding:8px 8px 8px 0}
+.dark .s-ln{--sb:#08090a;--bg:#0f1011;--fg:#f7f8f8;--fg2:#d0d6e0;--mut:#8a8f98;--mut3:#5a5e66;--bd:#1e1f22;--grp:#141516;--hov:#1c1d20;--knock:#0f1011}
+.s-ln .sb{width:128px;padding:2px 6px 0 8px;flex:none}
+.s-ln .ws{display:flex;align-items:center;gap:7px;padding:5px 6px 10px;font-weight:600}
+.s-ln .ws b{width:18px;height:18px;border-radius:5px;background:linear-gradient(#7a84f0,#5e6ad2);color:#fff;font-size:10px;display:grid;place-items:center}
+.s-ln .ws svg{width:12px;height:12px;color:var(--mut)}
+.s-ln .nv{display:flex;align-items:center;gap:8px;height:28px;padding:0 7px;border-radius:6px;color:var(--fg2);font-weight:500;white-space:nowrap}
+.s-ln .nv svg{width:14px;height:14px;color:var(--mut)}
+.s-ln .nv.on{background:var(--hov);color:var(--fg)}
+.s-ln .nv.sub{padding-left:22px;color:var(--mut);font-weight:450;font-size:12.5px}
+.s-ln .gh{font-size:12px;color:var(--mut);padding:14px 7px 4px;font-weight:500}
+.s-ln .mn{flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:8px;overflow:hidden;min-width:0}
+.s-ln .bar{height:42px;display:flex;align-items:center;gap:6px;padding:0 10px 0 14px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.s-ln .bar svg{width:12px;height:12px;color:var(--mut3)}
+.s-ln .crumb{color:var(--mut)}
+.s-ln .sp{flex:1}
+.s-ln .gbtn{height:26px;padding:0 9px;border-radius:6px;border:1px solid var(--bd);color:var(--fg2);font-weight:500;font-size:12px}
+.s-ln .pbtn{height:26px;padding:0 10px;border-radius:6px;background:var(--acc);color:#fff;font-weight:500;font-size:12px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.s-ln .sum{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--bd)}
+.s-ln .sum svg{width:26px;height:26px}
+.s-ln .st{font-weight:500}
+.s-ln .mut{color:var(--mut)}
+.s-ln .sum .mut{font-size:12px;margin-top:1px}
+.s-ln .grp{height:32px;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--grp);font-weight:500;border-bottom:1px solid var(--bd)}
+.s-ln .grp svg{width:14px;height:14px}
+.s-ln .cnt{color:var(--mut)}
+.s-ln .row{height:34px;display:flex;align-items:center;gap:9px;padding:0 14px;border-bottom:1px solid var(--bd)}
+.s-ln .id{color:var(--mut);font-size:12px;width:46px;flex:none;white-space:nowrap}
+.s-ln .row svg{width:14px;height:14px;color:var(--acc)}
+.s-ln .tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.s-ln .lab{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border:1px solid var(--bd);border-radius:999px;font-size:12px;color:var(--fg2);white-space:nowrap}
+.s-ln .lab i{width:7px;height:7px;border-radius:50%;background:#f2994a}
+.s-ln .sc{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-ln .cmt{margin:8px 14px 10px 63px;display:grid;grid-template-columns:20px 1fr;gap:8px;font-size:12.5px}
+.s-ln .avt{width:20px;height:20px;border-radius:50%;background:#8b5cf6;color:#fff;font-size:9px;font-weight:600;display:grid;place-items:center}
+.s-ln .ch b{font-weight:500}
+.s-ln .bq{border-left:2px solid var(--bd);padding-left:9px;margin:4px 0 2px;color:var(--fg2);font-size:12px}
+
+/* ================= 4 GitHub ================= */
+.s-gh{display:flex;flex-direction:column;--fg:#1f2328;--mut:#59636e;--bd:#d1d9e0;--sub:#f6f8fa;--bg:#fff;--ok:#1a7f37;--bad:#d1242f;--acc:#0969da;--btn:#f6f8fa;--pri:#1f883d;--sel:rgba(129,139,152,.15);--knock:#fff;background:var(--bg);color:var(--fg);font:12px/1.5 var(--f-sys)}
+.dark .s-gh{--fg:#f0f6fc;--mut:#9198a1;--bd:#3d444d;--sub:#151b23;--bg:#0d1117;--ok:#3fb950;--bad:#f85149;--acc:#4493f8;--btn:#212830;--pri:#238636;--sel:rgba(101,108,118,.2);--knock:#0d1117}
+.s-gh .hd{padding:7px 16px 7px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.s-gh .back{color:var(--mut);font-size:12px;display:flex;align-items:center;gap:4px;margin-bottom:3px}
+.s-gh .back svg{width:12px;height:12px;transform:rotate(180deg)}
+.s-gh .htl{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.2}
+.s-gh .htl svg{width:20px;height:20px;color:var(--ok)}
+.s-gh .htl .n{color:var(--mut);font-weight:300}
+.s-gh .hb{display:flex;gap:6px}
+.s-gh .btn{height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--bd);background:var(--btn);font-weight:500;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.s-gh .btn svg{width:14px;height:14px;color:var(--mut)}
+.s-gh .btn.pr{background:var(--pri);color:#fff;border-color:rgba(31,35,40,.15)}
+.s-gh .lay{display:flex;flex:1;min-height:0}
+.s-gh .side{width:150px;padding:10px 8px;border-right:1px solid var(--bd);flex:none}
+.s-gh .si{display:flex;align-items:center;gap:7px;height:28px;padding:0 8px;border-radius:6px;position:relative;white-space:nowrap}
+.s-gh .si svg{width:14px;height:14px;color:var(--ok)}
+.s-gh .si.on{background:var(--sel);font-weight:600}
+.s-gh .si.on svg{color:var(--mut)}
+.s-gh .si.on::before{content:"";position:absolute;left:-8px;top:5px;bottom:5px;width:4px;border-radius:0 6px 6px 0;background:var(--acc)}
+.s-gh .sh{font-size:12px;color:var(--mut);padding:12px 8px 3px;font-weight:600}
+.s-gh .main{flex:1;padding:8px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--sub)}
+.s-gh .box{border:1px solid var(--bd);border-radius:6px;background:var(--bg)}
+.s-gh .sum{display:flex;padding:6px 12px;gap:18px}
+.s-gh .k{color:var(--mut);font-size:11px}
+.s-gh .v{font-size:13px;font-weight:600}
+.s-gh .bh{padding:4px 12px;border-bottom:1px solid var(--bd);font-weight:600;font-size:12.5px;display:flex;gap:8px;align-items:baseline}
+.s-gh .bh span{font-weight:400;color:var(--mut);font-size:12px}
+.s-gh .md{padding:6px 12px 8px}
+.s-gh .md h3{font-size:14px;font-weight:600;line-height:1.35}
+.s-gh .md h3{margin-bottom:5px}
+.s-gh .md th,.s-gh .md td{border:1px solid var(--bd);padding:1px 8px;line-height:1.45;text-align:left}
+.s-gh .md th{font-weight:600}
+.s-gh .md table{width:100%}
+.s-gh .md tr:nth-child(2n) td{background:var(--sub)}
+.s-gh .md td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.s-gh .an{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:6px 12px}
+.s-gh .an svg{color:var(--bad);margin-top:1px}
+.s-gh .an .p{color:var(--mut)}
+.s-gh pre{font:11px/1.5 var(--f-mono);background:var(--sub);border-radius:6px;padding:3px 8px;margin-top:2px;white-space:pre-wrap}
+
+/* ================= 5 Notion ================= */
+.s-no{--bg:#fff;--fg:#37352f;--mut:rgba(55,53,47,.65);--mut2:rgba(55,53,47,.4);--hov:rgba(55,53,47,.06);--call:#f1f1ef;--tg:#dbeddb;--tgf:#1c3829;--blue:#2383e2;background:var(--bg);color:var(--fg);font:14px/1.5 var(--f-sys)}
+.dark .s-no{--bg:#191919;--fg:rgba(255,255,255,.81);--mut:rgba(255,255,255,.46);--mut2:rgba(255,255,255,.28);--hov:rgba(255,255,255,.055);--call:#252525;--tg:#2b593f;--tgf:rgba(255,255,255,.88)}
+.s-no .top{height:38px;display:flex;align-items:center;gap:1px;padding:0 10px;font-size:13px;white-space:nowrap}
+.s-no .cr{padding:1px 5px;border-radius:4px}
+.s-no .sl{color:var(--mut2)}
+.s-no .sp{flex:1}
+.s-no .tx{color:var(--mut);padding:0 7px}
+.s-no .nb{height:26px;padding:0 9px;border-radius:5px;font-size:13px}
+.s-no .nb.ghost{color:var(--fg)}
+.s-no .nb.pri{background:var(--blue);color:#fff;font-weight:500;margin-left:4px}
+.s-no .top svg{width:16px;height:16px;color:var(--mut);margin-left:6px}
+.s-no .pg{padding:4px 52px 0}
+.s-no .icon{width:34px;height:34px;margin-bottom:4px}
+.s-no .icon svg{width:34px;height:34px}
+.s-no h1{font-size:28px;font-weight:700;line-height:1.2;margin-bottom:5px;letter-spacing:-.01em}
+.s-no .pr{display:flex;height:28px;align-items:center;font-size:13.5px}
+.s-no .pk{width:118px;color:var(--mut);display:flex;gap:7px;align-items:center}
+.s-no .pk svg{width:14px;height:14px}
+.s-no .tag{background:var(--tg);color:var(--tgf);border-radius:3px;padding:0 6px;font-size:13px;line-height:20px}
+.s-no .callout{background:var(--call);border-radius:4px;padding:11px 14px 11px 12px;display:flex;gap:10px;margin:9px 0 6px;font-size:14px}
+.s-no .callout svg{width:18px;height:18px;margin-top:2px;color:#d9730d}
+.s-no .tgl{display:flex;align-items:flex-start;gap:4px;padding:2px 0}
+.s-no .tgl svg{width:16px;height:16px;margin-top:3px;color:var(--mut)}
+.s-no .tgl .mut{color:var(--mut);white-space:nowrap;margin-left:6px}
+.s-no .tin{padding-left:20px}
+.s-no .qt{border-left:3px solid currentColor;padding:1px 12px;margin:4px 0 6px;font-size:13.5px;line-height:1.55}
+.s-no .qt .mut{color:var(--mut)}
+.s-no .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.s-no .bul{display:flex;gap:9px;line-height:1.75;font-size:14px}
+.s-no .bul::before{content:"•";font-size:18px;line-height:1.35}
+.s-no .bul span{color:var(--mut);margin-left:auto}
+
+/* ================= 6 Stripe ================= */
+.s-st{--fg:#353a44;--hd:#21252c;--mut:#596171;--mut2:#87909f;--bd:#ebeef1;--bd2:#d8dee4;--pur:#635bff;display:flex;background:#fff;color:var(--fg);font:13px/1.45 var(--f-sys)}
+.s-st .nav{width:142px;border-right:1px solid var(--bd);padding:12px 10px;flex:none;background:#fff}
+.s-st .acct{display:flex;align-items:center;gap:8px;padding:2px 6px 14px;font-weight:600;color:var(--hd)}
+.s-st .lg{width:22px;height:22px;border-radius:5px;background:var(--pur);color:#fff;display:grid;place-items:center;font-size:11px}
+.s-st .ni{display:flex;align-items:center;gap:9px;height:28px;padding:0 6px;color:var(--fg);font-weight:500;white-space:nowrap}
+.s-st .ni svg{width:15px;height:15px;color:var(--mut2)}
+.s-st .ni.on{color:var(--pur)}
+.s-st .ni.on svg{color:var(--pur)}
+.s-st .ng{font-size:12px;color:var(--mut2);padding:16px 6px 4px;font-weight:500}
+.s-st .mn{flex:1;min-width:0;padding:0 20px}
+.s-st .srch{height:40px;display:flex;align-items:center;gap:8px;color:var(--mut2);border-bottom:1px solid var(--bd);margin:0 -20px;padding:0 20px}
+.s-st .srch svg{width:14px;height:14px}
+.s-st .kind{font-size:12px;color:var(--mut);margin-top:12px;display:flex;gap:6px;align-items:center}
+.s-st .kind svg{width:13px;height:13px}
+.s-st .hrow{display:flex;align-items:center;gap:10px;margin-top:3px}
+.s-st h1{font-size:22px;font-weight:700;color:var(--hd);letter-spacing:-.01em}
+.s-st .pill{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border-radius:4px;font-size:12px;font-weight:600;background:#d1fab3;color:#217005;border:1px solid #a8f170}
+.s-st .pill svg{width:11px;height:11px}
+.s-st .acts{margin-left:auto;display:flex;gap:8px}
+.s-st .sbtn{height:28px;padding:0 10px;border-radius:6px;background:#fff;color:var(--fg);font-weight:600;font-size:12px;box-shadow:0 0 0 1px var(--bd2),0 1px 1px rgba(0,0,0,.06);display:inline-flex;align-items:center;gap:5px}
+.s-st .sbtn svg{width:12px;height:12px}
+.s-st .pbtn{height:28px;padding:0 10px;border-radius:6px;background:var(--pur);color:#fff;font-weight:600;font-size:12px;box-shadow:0 1px 1px rgba(0,0,0,.12),inset 0 -1px 0 rgba(0,0,0,.12)}
+.s-st .facts{display:flex;margin:12px 0 0;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+.s-st .facts>div{padding:0 14px;border-left:1px solid var(--bd)}
+.s-st .facts>div:first-child{padding-left:0;border:0}
+.s-st .fk{color:var(--mut);font-size:12px;white-space:nowrap}
+.s-st .fv{white-space:nowrap}
+.s-st .fv b{font-weight:600;color:var(--hd)}
+.s-st .up{color:#217005;font-size:12px;font-weight:600}
+.s-st h2{font-size:15px;font-weight:700;color:var(--hd);margin:12px 0 2px}
+.s-st .tr{display:grid;grid-template-columns:1fr auto;gap:16px;padding:5px 0;border-bottom:1px solid var(--bd);align-items:center}
+.s-st .tr.h{font-size:12px;color:var(--mut);font-weight:600;padding:4px 0}
+.s-st .tr .r{text-align:right;font-variant-numeric:tabular-nums}
+.s-st .tr .s{color:var(--mut);font-size:12px}
+.s-st .banner{display:grid;grid-template-columns:16px 1fr;gap:9px;padding:7px 12px;border-radius:6px;background:#fef9da;border:1px solid #f8e5b9;color:#5f2b03;margin-top:8px;font-size:12.5px}
+.s-st .banner svg{color:#c84801;margin-top:1px}
+.s-st .banner code{font:11px/1.5 var(--f-mono);display:block;color:#3c2a10}
+.s-st .kv{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.s-st .kvr{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--bd)}
+.s-st .kvr span:last-child{color:var(--mut)}
+
+/* ================= 7 Editorial ================= */
+.s-ed{background:#fff;color:#151515;font:14px/1.6 var(--f-serif);padding:18px 26px}
+.s-ed .mast{display:flex;justify-content:space-between;align-items:baseline;font:11px var(--f-sys);color:#555;padding-bottom:6px;border-bottom:3px solid #151515}
+.s-ed .mast b{font:900 21px/1 var(--f-serif);letter-spacing:.12em;color:#151515}
+.s-ed .rule{height:1px;background:#151515;margin-top:2px}
+.s-ed .kick{font:600 12px var(--f-sys);color:#a3201b;margin:14px 0 6px;letter-spacing:.02em}
+.s-ed h1{font-size:29px;line-height:1.22;font-weight:900;letter-spacing:-.01em}
+.s-ed .dek{font-size:14px;color:#4a4a4a;margin-top:6px}
+.s-ed .cols{display:grid;grid-template-columns:1.12fr 1fr;margin-top:14px;border-top:1px solid #151515}
+.s-ed .c1{padding:10px 18px 0 0;border-right:1px solid #cfcfcf}
+.s-ed .c2{padding:10px 0 0 18px}
+.s-ed .lede{font-size:13px;line-height:1.75}
+.s-ed .dc{float:left;font-size:46px;line-height:.86;font-weight:900;margin:5px 7px 0 0}
+.s-ed blockquote{font:italic 20px/1.28 Georgia,"Songti SC",serif;letter-spacing:-.01em}
+.s-ed .cap{font:11px/1.55 var(--f-sys);color:#666;margin-top:10px;padding-top:6px;border-top:1px solid #ddd}
+.s-ed .cap b{color:#a3201b;font-weight:600}
+.s-ed .btns{display:flex;gap:14px;align-items:center;margin-top:12px;font-family:var(--f-sys)}
+.s-ed .btns .k{background:#151515;color:#fff;height:28px;padding:0 14px;font-size:12px;font-weight:600}
+.s-ed .btns .u{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.s-ed .also{display:grid;grid-template-columns:auto repeat(4,1fr);gap:16px;border-top:1px solid #151515;margin-top:14px;padding-top:8px;align-items:end}
+.s-ed .also .h{font:600 11px var(--f-sys);color:#a3201b;align-self:start;padding-top:3px}
+.s-ed .also div{font-size:12px;line-height:1.35}
+.s-ed .also b{display:block;font:400 22px/1.1 Georgia,serif;font-variant-numeric:oldstyle-nums}
+
+/* ================= 8 Swiss ================= */
+.s-sw{--red:#e30613;background:#fff;color:#000;font:12px/1.35 var(--f-helv);padding:18px 22px;display:flex;flex-direction:column}
+.s-sw .g{display:grid;grid-template-columns:repeat(4,1fr);column-gap:14px;border-top:2px solid #000;padding-top:7px}
+.s-sw .g.thin{border-top-width:1px}
+.s-sw b{font-weight:700}
+.s-sw .bigrow{display:grid;grid-template-columns:3fr 1fr;column-gap:14px;align-items:end;margin:6px 0 12px}
+.s-sw .big{font-size:150px;line-height:.8;font-weight:700;letter-spacing:-.065em;margin-left:-8px}
+.s-sw .side{font-size:13px;font-weight:700;line-height:1.25;padding-bottom:4px}
+.s-sw .red{width:30px;height:30px;background:var(--red);margin-bottom:10px}
+.s-sw .n{display:block;font-size:40px;font-weight:700;line-height:1;letter-spacing:-.04em;margin-bottom:2px}
+.s-sw .s2{grid-column:span 2}
+.s-sw .s3{grid-column:span 3}
+.s-sw .ar{color:var(--red);font-weight:700}
+.s-sw .gap{margin-top:12px}
+.s-sw .mono{font-family:var(--f-helv);font-weight:400}
+.s-sw .btns{display:flex;gap:0;margin-top:auto}
+.s-sw .btns button{height:32px;padding:0 18px;font-size:12px;font-weight:700;border:2px solid #000}
+.s-sw .btns .k{background:#000;color:#fff}
+.s-sw .btns .o{border-left:0}
+
+/* ================= 9 E-Ink ================= */
+.s-ei{background:#e8e8e3;color:#000;font:13px/1.5 var(--f-serif);display:flex;flex-direction:column}
+.s-ei .status{height:24px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font:600 11px var(--f-sys);border-bottom:2px solid #000}
+.s-ei .bat{display:flex;align-items:center;gap:5px}
+.s-ei .bat i{width:20px;height:10px;border:1.5px solid #000;padding:1px;display:block;position:relative}
+.s-ei .bat i::before{content:"";display:block;height:100%;width:80%;background:#000}
+.s-ei .bat i::after{content:"";position:absolute;right:-4px;top:2px;width:2px;height:4px;background:#000}
+.s-ei .hd{display:flex;gap:12px;align-items:center;padding:8px 14px;border-bottom:1px solid #000}
+.s-ei .back{font:300 30px/1 var(--f-sys)}
+.s-ei .h{font:700 18px/1.25 var(--f-sys)}
+.s-ei .sub{font:12px var(--f-sys)}
+.s-ei .hero{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:10px 14px}
+.s-ei .big{font:700 48px/1 var(--f-serif);letter-spacing:-.02em}
+.s-ei .bars{font:11px var(--f-sys)}
+.s-ei .br{display:grid;grid-template-columns:30px 1fr 34px;gap:8px;align-items:center;margin:3px 0}
+.s-ei .br i{height:9px;border:1.5px solid #000;display:block;position:relative}
+.s-ei .br i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#000}
+.s-ei .br i.d::before{background:repeating-conic-gradient(#000 0 25%,transparent 0 50%) 0 0/2px 2px}
+.s-ei .line{font-size:12.5px;margin-top:4px}
+.s-ei .sec{background:#000;color:#e8e8e3;font:700 12px var(--f-sys);padding:3px 14px;display:flex;justify-content:space-between}
+.s-ei .item{padding:7px 14px 2px;display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.s-ei .sc{font:700 13px var(--f-sys);white-space:nowrap}
+.s-ei .quote{margin:6px 14px 8px;padding:6px 10px;border:2px solid #000;font-size:12.5px;line-height:1.5}
+.s-ei .quote b{font:700 12px var(--f-sys)}
+.s-ei .lst{padding:0 14px}
+.s-ei .r{display:flex;align-items:baseline;line-height:1.75}
+.s-ei .r i{flex:1;border-bottom:2px dotted #000;margin:0 6px}
+.s-ei .foot{margin-top:auto;display:flex;gap:10px;align-items:center;padding:8px 14px;border-top:2px solid #000}
+.s-ei .b{height:30px;padding:0 16px;border:2px solid #000;border-radius:6px;font:700 13px var(--f-sys)}
+.s-ei .b.f{background:#000;color:#e8e8e3}
+.s-ei .pgn{margin-left:auto;font:11px var(--f-sys)}
+
+/* ================= 10 Executive ================= */
+.s-ex{--bg:#f3f5f9;--card:#fff;--fg:#0f172a;--mut:#64748b;--bd:#e2e8f0;--blue:#2563eb;--blue2:#bfdbfe;--up:#15803d;--upbg:#dcfce7;--eb:#fef2f2;--er:#dc2626;--sh:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);background:var(--bg);color:var(--fg);font:12px/1.45 var(--f-sys);padding:12px 14px}
+.dark .s-ex{--bg:#0b1120;--card:#131c31;--fg:#e2e8f0;--mut:#8b9ab3;--bd:#22304d;--blue:#3b82f6;--blue2:#1e3a6e;--up:#4ade80;--upbg:rgba(74,222,128,.13);--eb:rgba(248,113,113,.1);--er:#f87171;--sh:none}
+.s-ex .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.s-ex .h{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.s-ex .s{color:var(--mut)}
+.s-ex .acts{display:flex;gap:8px}
+.s-ex .sec{height:30px;padding:0 12px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);font-weight:600}
+.s-ex .pri{height:30px;padding:0 14px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600}
+.s-ex .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.s-ex .kpi{background:var(--card);border-radius:10px;padding:9px 12px;box-shadow:var(--sh)}
+.s-ex .kl{color:var(--mut);display:flex;align-items:center;gap:6px;font-weight:500}
+.s-ex .kl i{width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.s-ex .kv{font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.s-ex .kd{display:inline-block;padding:0 7px;border-radius:999px;font-weight:600;font-size:11px;background:var(--bd);color:var(--mut)}
+.s-ex .kd.up{color:var(--up);background:var(--upbg)}
+.s-ex .row2{display:grid;grid-template-columns:186px 1fr;gap:10px;margin-top:10px}
+.s-ex .panel{background:var(--card);border-radius:10px;padding:10px 12px;box-shadow:var(--sh)}
+.s-ex .pt{font-weight:650;font-size:12.5px;margin-bottom:8px;display:flex;justify-content:space-between}
+.s-ex .pt span{font-weight:400;color:var(--mut)}
+.s-ex .donut{display:flex;justify-content:center;position:relative}
+.s-ex .donut svg{width:84px;height:84px}
+.s-ex .donut b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:17px;font-weight:700}
+.s-ex .lg{margin-top:8px}
+.s-ex .lr{display:grid;grid-template-columns:30px 1fr 32px;gap:6px;align-items:center;margin-top:4px;color:var(--mut)}
+.s-ex .lr i{height:6px;border-radius:3px;background:var(--bd);display:block;position:relative;overflow:hidden}
+.s-ex .lr i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c)}
+.s-ex .lr b{color:var(--fg);text-align:right}
+.s-ex .chg .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:4px;padding:0 6px;margin-bottom:3px}
+.s-ex .chg .t{font-weight:600;font-size:12.5px;line-height:1.4}
+.s-ex .prog{display:flex;align-items:center;gap:8px;margin:6px 0 8px}
+.s-ex .prog .p{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.s-ex .prog .p i{height:8px;border-radius:2px;background:var(--bd)}
+.s-ex .prog .p.full i{background:var(--blue)}
+.s-ex .prog span{font-weight:600;white-space:nowrap}
+.s-ex .err{background:var(--eb);border-radius:8px;padding:7px 10px;font-size:11.5px}
+.s-ex .err b{color:var(--er)}
+.s-ex .err code{display:block;font:11px/1.45 var(--f-mono);margin:2px 0}
+.s-ex .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.s-ex .cs{background:var(--card);border-radius:10px;padding:7px 12px;box-shadow:var(--sh)}
+.s-ex .cs .n{color:var(--mut);white-space:nowrap}
+.s-ex .cs b{font-size:15px;display:block;margin:1px 0 4px}
+.s-ex .cs i{display:block;height:4px;border-radius:2px;background:var(--up)}
+
+/* ================= 11 Data-dense ================= */
+.s-dd{--bg:#f4f5f5;--pn:#fff;--fg:#24292e;--mut:#6e7781;--bd:#e1e4e8;--hd:#f6f8fa;--acc:#3871dc;--pos:#1a7f37;--neg:#cf222e;--hl:rgba(56,113,220,.08);--mk:rgba(207,34,46,.15);background:var(--bg);color:var(--fg);font:11px/1.35 var(--f-sys);font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+.dark .s-dd{--bg:#111217;--pn:#181b1f;--fg:#ccccdc;--mut:#8e8e9e;--bd:#2a2d33;--hd:#1f2228;--acc:#6e9fff;--pos:#73bf69;--neg:#f2495c;--hl:rgba(110,159,255,.1);--mk:rgba(242,73,92,.25)}
+.s-dd .tb{height:32px;display:flex;align-items:center;gap:7px;padding:0 8px;background:var(--pn);border-bottom:1px solid var(--bd);white-space:nowrap}
+.s-dd .crumb{color:var(--mut)}
+.s-dd .crumb b{color:var(--fg);font-family:var(--f-mono);font-weight:600}
+.s-dd .chip{padding:0 5px;border-radius:2px;font-size:10px;font-weight:600;line-height:16px;color:var(--pos);box-shadow:inset 0 0 0 1px currentColor}
+.s-dd .sp{flex:1}
+.s-dd .t{color:var(--mut);font-family:var(--f-mono)}
+.s-dd .b{height:22px;padding:0 8px;border:1px solid var(--bd);border-radius:2px;background:var(--hd);font-size:11px;display:inline-flex;align-items:center;gap:4px}
+.s-dd .b svg{width:10px;height:10px}
+.s-dd .b.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.s-dd .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--bd);border-bottom:1px solid var(--bd)}
+.s-dd .stats>div{background:var(--pn);padding:5px 8px}
+.s-dd .l{display:block;color:var(--mut);font-size:10px}
+.s-dd .v{font:600 15px/1.3 var(--f-mono)}
+.s-dd .pos{color:var(--pos)}
+.s-dd .neg{color:var(--neg)}
+.s-dd .pn{margin:6px 6px 0;background:var(--pn);border:1px solid var(--bd)}
+.s-dd .ph{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;font-weight:600;border-bottom:1px solid var(--bd);background:var(--hd)}
+.s-dd .ph span{font-weight:400;color:var(--mut)}
+.s-dd table{width:100%;table-layout:fixed}
+.s-dd th{font-weight:600;color:var(--mut);text-align:left;padding:3px 6px;border-bottom:1px solid var(--bd);font-size:10px;white-space:nowrap}
+.s-dd td{padding:5px 6px;border-bottom:1px solid var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-dd tr:last-child td{border-bottom:0}
+.s-dd td.n,.s-dd th.n{text-align:right;font-family:var(--f-mono)}
+.s-dd tr.hl td{background:var(--hl)}
+.s-dd .runs{display:flex;gap:2px}
+.s-dd .runs i{width:8px;height:8px;background:var(--pos)}
+.s-dd .runs i.f{background:transparent;box-shadow:inset 0 0 0 1px var(--neg)}
+.s-dd .two{display:grid;grid-template-columns:1fr 150px;gap:6px;margin:6px;flex:1;min-height:0}
+.s-dd .two .pn{margin:0}
+.s-dd .log{font:10.5px/1.75 var(--f-mono);padding:5px 0}
+.s-dd .ll{display:grid;grid-template-columns:42px 1fr;gap:6px;padding:0 7px}
+.s-dd .ln{color:var(--mut)}
+.s-dd mark{background:var(--mk);color:inherit}
+.s-dd .hist{padding:6px 8px}
+.s-dd .hb{display:grid;grid-template-columns:28px 1fr 38px;gap:5px;align-items:center;margin:5px 0}
+.s-dd .hb i{height:10px;background:var(--hd);position:relative;display:block}
+.s-dd .hb i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--acc)}
+.s-dd .hb b{font-family:var(--f-mono);text-align:right}
+.s-dd .sbar{height:20px;display:flex;gap:14px;align-items:center;padding:0 8px;background:var(--pn);border-top:1px solid var(--bd);color:var(--mut);font-size:10px}
+
+/* ================= 12 Bento ================= */
+.s-bn{--bg:#f0f0f2;--tile:#fff;--fg:#1d1d1f;--mut:#6e6e73;--inv:#1d1d1f;--invf:#f5f5f7;--invm:#a1a1a6;background:var(--bg);color:var(--fg);font:13px/1.4 var(--f-sys);padding:14px;display:flex;flex-direction:column;gap:10px}
+.dark .s-bn{--bg:#000;--tile:#161617;--fg:#f5f5f7;--mut:#86868b;--inv:#f5f5f7;--invf:#1d1d1f;--invm:#6e6e73}
+.s-bn .hd{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.s-bn .hd b{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.s-bn .hd span{color:var(--mut);margin-left:8px;font-size:12px}
+.s-bn .acts{display:flex;gap:8px}
+.s-bn .pb{height:30px;padding:0 14px;border-radius:999px;font-weight:600;font-size:12.5px}
+.s-bn .pb.k{background:var(--inv);color:var(--invf)}
+.s-bn .pb.l{background:var(--tile)}
+.s-bn .grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr 1.15fr;gap:10px;min-height:0}
+.s-bn .t{background:var(--tile);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.s-bn .a{grid-column:span 2;grid-row:span 2;justify-content:space-between}
+.s-bn .lab{font-size:12px;color:var(--mut);font-weight:500}
+.s-bn .big{font-size:96px;font-weight:700;letter-spacing:-.06em;line-height:.9}
+.s-bn .big small{font-size:44px;letter-spacing:-.03em}
+.s-bn .a p{color:var(--mut);font-size:13px}
+.s-bn .a p b{color:var(--fg);font-weight:600}
+.s-bn .b{grid-column:span 2;background:var(--inv);color:var(--invf)}
+.s-bn .b .lab{color:var(--invm)}
+.s-bn .b .tx{font-weight:600;font-size:13px;line-height:1.4;margin-top:4px}
+.s-bn .b .sc{margin-top:auto;font-size:22px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.s-bn .b .sc span{color:var(--invm);font-weight:500}
+.s-bn .b .sc svg{width:16px;height:16px;color:var(--invm)}
+.s-bn .c .n{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:auto}
+.s-bn .e,.s-bn .f{grid-column:span 2}
+.s-bn .e .q{font:11.5px/1.5 var(--f-mono);margin:5px 0 4px}
+.s-bn .e .r{color:#c2410c;font-size:12px;font-weight:500}
+.dark .s-bn .e .r{color:#fb923c}
+.s-bn .f ul{list-style:none;margin-top:6px;display:grid;gap:2px}
+.s-bn .f li{display:flex;justify-content:space-between;font-size:12.5px;line-height:1.6}
+.s-bn .f li span{color:var(--mut)}
+
+/* ================= 13 Scandinavian ================= */
+.s-sc{--bg:#f3f2ef;--card:#fbfbfa;--fg:#3a3c39;--mut:#8b8d87;--sage:#71836d;--sagebg:#e2e8df;--och:#a77b2c;--ochbg:#f1e7d3;--line:#e6e4df;background:var(--bg);color:var(--fg);font:13px/1.55 var(--f-sys);padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.dark .s-sc{--bg:#232422;--card:#2c2d2a;--fg:#e8e7e2;--mut:#9a9b95;--sage:#a5b8a0;--sagebg:#38423a;--och:#d4ad66;--ochbg:#45392a;--line:#3a3b37}
+.s-sc .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.s-sc .ey{font-size:12px;color:var(--mut)}
+.s-sc h1{font-size:21px;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.s-sc .meta{font-size:12px;color:var(--mut)}
+.s-sc .acts{display:flex;gap:8px}
+.s-sc .gh{height:34px;padding:0 16px;border-radius:999px;color:var(--fg);background:var(--card)}
+.s-sc .so{height:34px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:500}
+.s-sc .hero{display:flex;align-items:center;gap:20px}
+.s-sc .hero svg{width:64px;height:64px}
+.s-sc .big{font-size:44px;font-weight:300;letter-spacing:-.03em;line-height:1}
+.s-sc .big span{font-size:22px;color:var(--mut);margin-left:2px}
+.s-sc .chips{display:flex;gap:6px;margin-top:6px}
+.s-sc .chip{font-size:12px;padding:1px 10px;border-radius:999px;background:var(--card);color:var(--mut)}
+.s-sc .chip.s{background:var(--sagebg);color:var(--sage)}
+.s-sc .card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px rgba(60,58,50,.04),0 10px 28px rgba(60,58,50,.05)}
+.dark .s-sc .card{box-shadow:none}
+.s-sc .ct{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.s-sc .ct .s{font-size:12px;color:var(--mut)}
+.s-sc .ct .t{font-size:14px;line-height:1.5}
+.s-sc .pair{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;padding-top:16px}
+.s-sc .pair i{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.s-sc .pair span{color:var(--mut)}
+.s-sc .ex{margin-top:12px;background:var(--ochbg);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.s-sc .ex .h{color:var(--och);font-weight:500}
+.s-sc .ex .q{font-family:var(--f-mono);font-size:11.5px;margin:3px 0 1px}
+.s-sc .cases{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;padding:0 4px}
+.s-sc .cases div{display:flex;justify-content:space-between}
+.s-sc .cases span{color:var(--mut)}
+
+/* ================= 14 Apple HIG ================= */
+.s-ap{--bg:#f2f2f7;--cell:#fff;--fg:#000;--mut:#8a8a8e;--sep:#c6c6c8;--chev:#c4c4c7;--tint:#007aff;--ok:#34c759;--or:#ff9500;--rd:#ff3b30;background:var(--bg);color:var(--fg);font:13.5px/1.3 var(--f-sys);letter-spacing:-.01em}
+.dark .s-ap{--bg:#000;--cell:#1c1c1e;--fg:#fff;--mut:#8d8d93;--sep:#38383a;--chev:#5a5a5e;--tint:#0a84ff;--ok:#30d158;--or:#ff9f0a;--rd:#ff453a}
+.s-ap .nav{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:var(--tint);font-size:14.5px}
+.s-ap .nav span{display:flex;align-items:center;gap:2px}
+.s-ap .nav svg{width:18px;height:18px;transform:rotate(180deg)}
+.s-ap .lt{font-size:28px;font-weight:700;padding:0 18px;letter-spacing:.005em;line-height:1.15}
+.s-ap .ls{color:var(--mut);padding:2px 18px 0;font-size:13px}
+.s-ap .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 16px 0}
+.s-ap .gh{font-size:12px;color:var(--mut);padding:0 14px 5px}
+.s-ap .grp{background:var(--cell);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.s-ap .cell{display:flex;align-items:center;gap:10px;padding:7px 12px;min-height:38px;position:relative}
+.s-ap .cell+.cell::before{content:"";position:absolute;top:0;left:12px;right:0;height:.5px;background:var(--sep)}
+.s-ap .cell.ic+.cell::before,.s-ap .cell.ic+.cell.ic::before{left:46px}
+.s-ap .ico{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:#fff;flex:none}
+.s-ap .ico svg{width:14px;height:14px}
+.s-ap .grow{flex:1;min-width:0}
+.s-ap .sub{color:var(--mut);font-size:12px;line-height:1.35;margin-top:1px}
+.s-ap .val{color:var(--mut);white-space:nowrap}
+.s-ap .chev{width:13px!important;height:13px!important;color:var(--chev)}
+.s-ap .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.s-ap .q{font-size:12px;line-height:1.45}
+.s-ap .q i{display:block;font-style:normal;color:var(--mut);margin-top:2px}
+.s-ap .ft{font-size:12px;color:var(--mut);padding:0 14px;margin:-6px 0 12px;line-height:1.4}
+.s-ap .fill{height:40px;border-radius:12px;background:var(--tint);color:#fff;font-weight:600;width:100%;font-size:14.5px}
+
+/* ================= 15 Terminal ================= */
+.s-tm{--fg:#c9d1d9;--dim:#6e7681;--g:#7ee787;--y:#e3b341;--c:#79c0ff;--m:#d2a8ff;--r:#ff7b72;background:#0f1115;color:var(--fg);font:12px/1.55 var(--f-mono)}
+.s-tm .bar{height:28px;background:#22252b;display:flex;align-items:center;gap:7px;padding:0 10px;border-bottom:1px solid #000}
+.s-tm .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.s-tm .bar i:nth-child(2){background:#febc2e}
+.s-tm .bar i:nth-child(3){background:#28c840}
+.s-tm .bar span{flex:1;text-align:center;color:#9aa0a8;font:12px var(--f-sys);margin-right:40px}
+.s-tm .sc{padding:10px 14px}
+.s-tm .p{color:var(--g)}
+.s-tm .d{color:var(--dim)}
+.s-tm .y{color:var(--y)}
+.s-tm .c{color:var(--c)}
+.s-tm .m{color:var(--m)}
+.s-tm .r{color:var(--r)}
+.s-tm b{font-weight:700;color:#fff}
+.s-tm .ln{display:flex;gap:0;white-space:pre}
+.s-tm .row{display:grid;grid-template-columns:20px 1fr 90px;white-space:nowrap}
+.s-tm .row .n{text-align:right}
+.s-tm .ind{padding-left:20px}
+.s-tm .box{margin:4px 0;border-left:2px solid #30363d;padding-left:10px}
+.s-tm .keys{margin-top:8px;display:flex;gap:16px}
+.s-tm .k{background:#e6edf3;color:#0f1115;padding:0 5px;font-weight:700}
+.s-tm .cur{display:inline-block;width:7px;height:14px;background:var(--fg);vertical-align:-2px;animation:tmblink 1s steps(1) infinite}
+@keyframes tmblink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s-tm .cur{animation:none}}
+
+/* ================= 16 Raycast ================= */
+.s-rc{background:radial-gradient(120% 90% at 0% 0%,#3b2b5c 0,transparent 55%),radial-gradient(120% 90% at 100% 100%,#1f3b52 0,transparent 55%),#15151a;color:#fff;font:13px/1.35 var(--f-sys)}
+.s-rc .win{position:absolute;inset:14px;display:flex;flex-direction:column;border-radius:12px;background:rgba(30,30,33,.94);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 24px 60px rgba(0,0,0,.55);overflow:hidden}
+.s-rc .srch{height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;flex:none}
+.s-rc .bk{width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.s-rc .bk svg{width:13px;height:13px;transform:rotate(180deg);color:rgba(255,255,255,.7)}
+.s-rc .ph{color:rgba(255,255,255,.35);flex:1}
+.s-rc .dd{height:26px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.07);font-size:12px;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.78)}
+.s-rc .dd svg{width:11px;height:11px}
+.s-rc .bd{flex:1;display:flex;min-height:0}
+.s-rc .lst{width:45%;padding:4px 6px;border-right:1px solid rgba(255,255,255,.08)}
+.s-rc .sec{font-size:11.5px;color:rgba(255,255,255,.45);padding:8px 8px 4px;font-weight:500}
+.s-rc .it{display:flex;align-items:center;gap:9px;height:34px;padding:0 8px;border-radius:7px;white-space:nowrap}
+.s-rc .it.on{background:rgba(255,255,255,.1)}
+.s-rc .ico{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex:none}
+.s-rc .ico svg{width:12px;height:12px;color:#fff}
+.s-rc .it .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.s-rc .acc{font-size:12px;color:rgba(255,255,255,.5)}
+.s-rc .tg{font-size:11px;padding:1px 6px;border-radius:4px;color:#f5a96b;background:rgba(245,169,107,.15)}
+.s-rc .dt{flex:1;padding:12px 16px;overflow:hidden;min-width:0;position:relative}
+.s-rc .dt h4{font-size:14px;font-weight:600;line-height:1.4}
+.s-rc .dt p{color:rgba(255,255,255,.7);font-size:12.5px;margin-top:4px;line-height:1.5}
+.s-rc .dt .q{border-left:2px solid rgba(255,255,255,.2);padding-left:8px;margin:6px 0 2px;font:11px/1.5 var(--f-mono);color:rgba(255,255,255,.85)}
+.s-rc .md{margin-top:10px;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
+.s-rc .mr{display:flex;justify-content:space-between;font-size:12px;line-height:1.95}
+.s-rc .mr span:first-child{color:rgba(255,255,255,.5)}
+.s-rc .ap{position:absolute;right:8px;bottom:6px;width:196px;border-radius:10px;background:rgba(44,44,48,.98);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.5);padding:5px}
+.s-rc .ap .ai{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border-radius:6px;font-size:12.5px}
+.s-rc .ap .ai.on{background:rgba(255,255,255,.1)}
+.s-rc .ap .ai svg{width:13px;height:13px;color:rgba(255,255,255,.7)}
+.s-rc .ap .ai span{flex:1}
+.s-rc .kb{display:flex;gap:3px}
+.s-rc .kb i{min-width:18px;height:18px;border-radius:4px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal;font-size:10.5px;padding:0 4px;color:rgba(255,255,255,.75)}
+.s-rc .bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 10px 0 12px;border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);font-size:12px;color:rgba(255,255,255,.6);flex:none}
+.s-rc .bar .lgo{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,#ff6363,#ff9f43)}
+.s-rc .bar .sp{flex:1}
+.s-rc .bar b{color:#fff;font-weight:500}
+.s-rc .bar .dv{width:1px;height:16px;background:rgba(255,255,255,.12)}
+
+/* ================= 17 Glass ================= */
+.s-gl{background:radial-gradient(circle at 12% 18%,#ff7ab6 0,transparent 38%),radial-gradient(circle at 88% 12%,#8b6cff 0,transparent 42%),radial-gradient(circle at 78% 92%,#22c3ff 0,transparent 42%),radial-gradient(circle at 8% 96%,#ffb15c 0,transparent 38%),linear-gradient(135deg,#4a2fa8,#1c2a78);color:#fff;font:13px/1.45 var(--f-sys);padding:18px}
+.s-gl .orb{position:absolute;border-radius:50%}
+.s-gl .o1{width:150px;height:150px;left:250px;top:30px;background:radial-gradient(circle at 30% 30%,#ffd1f0,#ff4fa3 60%,#b0136b)}
+.s-gl .o2{width:110px;height:110px;left:30px;top:250px;background:radial-gradient(circle at 30% 30%,#b9f4ff,#2ab7ff 60%,#1452c9)}
+.s-gl .o3{width:80px;height:80px;right:20px;bottom:40px;background:radial-gradient(circle at 30% 30%,#fff3c4,#ffb020 60%,#d0590b)}
+.s-gl .pn{position:relative;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.34);border-radius:22px;box-shadow:0 10px 36px rgba(12,10,50,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.s-gl .main{padding:16px 18px;height:100%;display:flex;flex-direction:column;gap:10px}
+.s-gl .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.s-gl .hd b{font-size:17px;font-weight:650;text-shadow:0 1px 8px rgba(0,0,0,.15)}
+.s-gl .hd p{font-size:12px;opacity:.8}
+.s-gl .pill{display:inline-block;font-size:11px;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);margin-left:6px;vertical-align:2px}
+.s-gl .acts{display:flex;gap:8px}
+.s-gl .g{height:32px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45)}
+.s-gl .w{height:32px;padding:0 16px;border-radius:999px;background:#fff;color:#3b2a8f;font-weight:600;box-shadow:0 6px 18px rgba(255,255,255,.3)}
+.s-gl .top{display:grid;grid-template-columns:150px 1fr;gap:12px}
+.s-gl .ring{position:relative;display:grid;place-items:center;padding:10px}
+.s-gl .ring svg{width:108px;height:108px}
+.s-gl .ring b{position:absolute;font-size:26px;font-weight:700}
+.s-gl .sub{padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.s-gl .sub .s{font-size:11.5px;opacity:.75}
+.s-gl .vd{font-size:13px;line-height:1.5}
+.s-gl .sc{font-size:20px;font-weight:700;margin-top:4px}
+.s-gl .sc span{opacity:.6;font-weight:500}
+.s-gl .q{font:11px/1.5 var(--f-mono);margin:3px 0 2px}
+.s-gl .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.s-gl .chips div{display:flex;justify-content:space-between;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:12px}
+
+/* ================= 18 Neubrutalism ================= */
+.s-nb{background-color:#fffdf2;background-image:radial-gradient(#000 1px,transparent 1.2px);background-size:16px 16px;color:#000;font:700 13px/1.35 var(--f-sys);padding:16px;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto 1fr auto;gap:12px}
+.s-nb .c{border:3px solid #000;box-shadow:5px 5px 0 #000;border-radius:8px;padding:10px 12px;position:relative;background:#fff}
+.s-nb .hd{grid-column:1/-1;background:#ffd400;display:flex;justify-content:space-between;align-items:center}
+.s-nb .hd h3{font-size:19px;font-weight:900;letter-spacing:-.01em}
+.s-nb .hd p{font-size:12px;font-weight:600}
+.s-nb .stk{position:absolute;right:120px;top:-12px;background:#ff6bb5;border:3px solid #000;padding:2px 10px;transform:rotate(-6deg);font-size:12px;font-weight:900}
+.s-nb .pct{background:#ff8fc8;grid-row:span 2}
+.s-nb .pct .n{font-size:76px;font-weight:900;letter-spacing:-.05em;line-height:.95}
+.s-nb .pct p{font-size:13px;font-weight:700}
+.s-nb .tag{display:inline-block;background:#fff;border:2px solid #000;padding:0 7px;margin:6px 6px 0 0;font-size:12px}
+.s-nb .imp{background:#7df9ff}
+.s-nb .imp .k{font-size:11px;font-weight:800;background:#000;color:#7df9ff;display:inline-block;padding:0 6px;margin-bottom:4px}
+.s-nb .imp .t{font-size:12.5px;line-height:1.4}
+.s-nb .imp .sc{font-size:22px;font-weight:900;margin-top:4px}
+.s-nb .err{background:#fff}
+.s-nb .err .k{font-size:11px;font-weight:800;background:#ff5c38;color:#000;display:inline-block;padding:0 6px;border:2px solid #000;margin-bottom:4px}
+.s-nb .err code{display:block;font:600 11px/1.45 var(--f-mono);margin-bottom:2px}
+.s-nb .err p{font-size:12px;font-weight:600}
+.s-nb .cases{background:#b4f461;font-size:12.5px;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;align-content:center}
+.s-nb .cases div{display:flex;justify-content:space-between}
+.s-nb .btns{grid-column:1/-1;display:flex;gap:14px;justify-content:flex-end}
+.s-nb .btn{height:38px;padding:0 20px;border:3px solid #000;box-shadow:4px 4px 0 #000;border-radius:8px;font-weight:900;font-size:14px;background:#fff}
+.s-nb .btn.p{background:#8b6cff;color:#fff}
+
+/* ================= 19 Claymorphism ================= */
+.s-cl{--ink:#3d3f6e;background:linear-gradient(160deg,#e9ecff,#f5e9ff);color:var(--ink);font:600 13px/1.4 var(--f-round);padding:18px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:16px}
+.s-cl .cl{background:#f7f8ff;border-radius:28px;box-shadow:12px 12px 26px rgba(140,146,214,.42),-8px -8px 20px rgba(255,255,255,.85),inset -5px -5px 12px rgba(150,156,220,.22),inset 5px 5px 12px rgba(255,255,255,.95);padding:14px 16px}
+.s-cl .hd{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+.s-cl .blob{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0,#c3b5ff 30%,#8d7bff 75%);box-shadow:inset -4px -4px 8px rgba(70,50,180,.35),4px 6px 12px rgba(120,100,230,.35);flex:none}
+.s-cl .hd b{font-size:17px}
+.s-cl .hd p{font-size:12px;opacity:.65;font-weight:500}
+.s-cl .pct{background:#ffd3e6;display:flex;flex-direction:column;justify-content:center;box-shadow:12px 12px 26px rgba(220,140,180,.4),-8px -8px 20px rgba(255,255,255,.85),inset -6px -6px 14px rgba(220,120,170,.25),inset 6px 6px 14px rgba(255,255,255,.75)}
+.s-cl .pct .n{font-size:58px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#c2306f}
+.s-cl .pct p{font-size:12.5px;margin-top:4px}
+.s-cl .pct .tg{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;background:#fff;box-shadow:inset -2px -2px 5px rgba(200,120,160,.25),2px 3px 6px rgba(200,120,160,.25);font-size:12px;width:max-content}
+.s-cl .rt{display:flex;flex-direction:column;gap:14px}
+.s-cl .imp{background:#d2f5e6;box-shadow:12px 12px 26px rgba(110,190,160,.35),-8px -8px 20px rgba(255,255,255,.85),inset -6px -6px 14px rgba(90,170,140,.22),inset 6px 6px 14px rgba(255,255,255,.75)}
+.s-cl .imp .s{font-size:11.5px;opacity:.7}
+.s-cl .imp .t{font-size:12px;font-weight:600;line-height:1.4}
+.s-cl .imp .sc{font-size:18px;font-weight:800;color:#1f8a63;margin-top:2px}
+.s-cl .err .s{font-size:11.5px;color:#b8641a}
+.s-cl .err code{display:block;font:11px/1.45 var(--f-mono);margin:2px 0}
+.s-cl .err p{font-size:12px;font-weight:500}
+.s-cl .ft{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.s-cl .cases{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.s-cl .cases span{padding:5px 11px;border-radius:999px;background:#f7f8ff;font-size:11.5px;box-shadow:4px 4px 10px rgba(140,146,214,.35),-3px -3px 8px rgba(255,255,255,.9),inset -2px -2px 5px rgba(150,156,220,.2)}
+.s-cl .btn{height:40px;padding:0 18px;border-radius:999px;font-weight:800;font-size:13px;color:#fff;background:#8d7bff;box-shadow:6px 8px 16px rgba(120,100,230,.45),inset -4px -4px 8px rgba(60,40,170,.35),inset 4px 4px 8px rgba(255,255,255,.45)}
+.s-cl .btn.l{background:#f7f8ff;color:var(--ink);box-shadow:6px 8px 16px rgba(140,146,214,.4),inset -4px -4px 8px rgba(150,156,220,.25),inset 4px 4px 8px #fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-checkc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2 2 4-4.4" fill="none" style="stroke:var(--knock,#fff)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-xc" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5.7 5.7l4.6 4.6M10.3 5.7l-4.6 4.6" style="stroke:var(--knock,#fff)" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.5v8M4.5 7L8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-warn" viewBox="0 0 16 16"><path d="M8 2.2l6.3 11.3H1.7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8 6.5v3.2M8 11.6v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.3v4M8 4.9v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-chr" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-chd" viewBox="0 0 16 16"><path d="M3.5 6L8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-tri" viewBox="0 0 16 16"><path d="M4 6h8l-4 5z" fill="currentColor"/></symbol>
+<symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-more" viewBox="0 0 16 16"><circle cx="3.5" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.5" cy="8" r="1.3" fill="currentColor"/></symbol>
+<symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.3L8 2.8l5.5 4.5V13.5h-11z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-flask" viewBox="0 0 16 16"><path d="M6 2h4M6.6 2v4.2L3 12.6a1 1 0 0 0 .9 1.4h8.2a1 1 0 0 0 .9-1.4L9.4 6.2V2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4.6 10h6.8" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 16 16"><path d="M2 9l1.8-5.5h8.4L14 9v4H2zM2 9h3.5l1 1.5h3l1-1.5H14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3-6 3-6-3zM2 8l6 3 6-3M2 11l6 3 6-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 2h5l3 3v9H4zM9 2v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3.5M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 5v3.2l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 16 16"><path d="M3 7.5V6.5a2 2 0 0 1 2-2h7.5M10.5 2.5l2 2-2 2M13 8.5v1a2 2 0 0 1-2 2H3.5M5.5 13.5l-2-2 2-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-status" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2.2" fill="currentColor"/></symbol>
+<symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.5 13.5h11M4.5 11V7M8 11V4M11.5 11V8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+<symbol id="i-users" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.8 13.5c.5-2.4 2.2-3.6 4.2-3.6s3.7 1.2 4.2 3.6M10.5 3.3a2.4 2.4 0 0 1 0 4.5M12.2 10.1c1 .6 1.7 1.7 2 3.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<div class="pg-wrap">
+  <header class="pg-head">
+    <div>
+      <h1>网页风格预览 · 用测试集结果做样本</h1>
+      <p>同一张「黄金测试集」运行结果卡，按 19 种界面风格各画一遍，方便并排比较。点任意一张放大看细节。</p>
+    </div>
+    <div class="pg-ctrl" role="group" aria-label="筛选">
+      <button class="pg-chip" data-f="all" aria-pressed="true">全部</button>
+      <button class="pg-chip" data-f="ok" aria-pressed="false">✅ 适合</button>
+      <button class="pg-chip" data-f="mid" aria-pressed="false">⚠️ 局部</button>
+      <button class="pg-chip" data-f="no" aria-pressed="false">❌ 不适合</button>
+      <span class="pg-sep"></span>
+      <button class="pg-theme" aria-pressed="false"><i></i><span>浅色</span></button>
+    </div>
+  </header>
+
+  <!-- ============== ✅ ============== -->
+  <section class="pg-group" data-fit="ok">
+    <h2>✅ 适合 · 13 种</h2>
+    <p>可以直接作为 novel 管理后台的整体方向。</p>
+    <div class="pg-grid">
+
+<!-- 1 shadcn -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>单色极简 <small>Monochrome Minimal (shadcn/ui zinc)</small></h3><p class="pg-feat">锌灰中性色，细边卡片、小圆角，黑白主按钮，靠字重和留白分层。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span></div>
+  <div class="pg-frame"><div class="mock s-shad">
+    <div class="card">
+      <div class="hd">
+        <div><div class="ttl">草稿 a49141 <span class="badge">已完成</span></div><div class="desc">海外情绪流短剧 · 12/19 14:46 · 每题 3 次</div></div>
+        <div class="acts"><button class="btn ol"><svg><use href="#i-down"/></svg>下载草稿</button><button class="btn pr">跑一次</button></div>
+      </div>
+      <div class="stat"><div class="num">100%</div><div><div>通过率，比已发布 v56 高 3 个百分点</div><div class="mut">1 条变好，0 条变差</div></div></div>
+      <div class="sep"></div>
+      <div class="lbl">变好的检查</div>
+      <div class="chk">
+        <div><div class="mut sm">家宴立规矩集</div><div class="chkt">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div></div>
+        <div class="sc"><span class="mut">0/3</span><svg><use href="#i-arr"/></svg><b>3/3</b></div>
+      </div>
+      <div class="alert"><svg><use href="#i-info"/></svg><div><div class="at">v56 的错误示例 · 第 2 次判错</div><div class="ad"><code>Graham（沉怒）：Who told you to sit down before your elders?</code><br>把「长辈」直译成了 elders</div></div></div>
+      <div class="lbl">其余用例</div>
+      <div class="rows">
+        <div class="row"><span>第 1 集开篇</span><span class="mut">100%</span></div>
+        <div class="row"><span>接上一集写中段</span><span class="mut">100%</span></div>
+        <div class="row"><span>付费卡点集</span><span class="mut">100%</span></div>
+        <div class="row"><span>续写分场大纲</span><span class="mut">100%</span></div>
+      </div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 2 Vercel -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>Vercel / Geist 控制台 <small>Vercel / Geist dashboard</small></h3><p class="pg-feat">纯黑白，阴影描边代替边框，等宽数字，顶部斜杠面包屑 + 下划线标签页。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span><span class="c">与偏好冲突：状态绿点和红色错误提示会同屏出现</span></div>
+  <div class="pg-frame"><div class="mock s-vc">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 76 65"><path d="M37.5 0L75 65H0z" fill="currentColor"/></svg>
+      <span class="sl">/</span><span class="av"></span><span>hexi</span><span class="plan">Pro</span>
+      <span class="sl">/</span><span>海外情绪流短剧</span>
+      <span class="sp"></span><span class="tx">反馈</span><span class="tx">文档</span><span class="av"></span>
+    </div>
+    <div class="tabs"><span>概览</span><span class="on">测试集</span><span>运行记录</span><span>技能版本</span><span>设置</span></div>
+    <div class="body">
+      <div class="th"><h1>草稿 a49141<span>每题 3 次</span></h1><div class="acts"><button class="btn sec">下载草稿</button><button class="btn pri">跑一次</button></div></div>
+      <div class="card meta">
+        <div><div class="k">状态</div><div class="v"><i class="dot"></i>已完成</div></div>
+        <div><div class="k">通过率</div><div class="v mono">100%</div></div>
+        <div><div class="k">对比已发布 v56</div><div class="v">高 3 个百分点</div></div>
+        <div><div class="k">创建于</div><div class="v mono">12/19 14:46</div></div>
+      </div>
+      <div class="sect">变化<span>1 条变好，0 条变差</span></div>
+      <div class="card">
+        <div class="it"><div><div class="s">家宴立规矩集</div><div class="t">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div></div><div class="diff"><span class="o">0/3</span>→<span>3/3</span></div></div>
+        <div class="note"><svg><use href="#i-warn"/></svg><div><b>v56 的错误示例</b>　第 2 次判错：把「长辈」直译成了 elders<div class="q">Graham（沉怒）：Who told you to sit down before your elders?</div></div></div>
+      </div>
+      <div class="sect">通过<span>4 个用例</span></div>
+      <div class="card pass">
+        <div class="pr"><svg><use href="#i-check"/></svg>第 1 集开篇<span class="mono">100%</span></div>
+        <div class="pr"><svg><use href="#i-check"/></svg>接上一集写中段<span class="mono">100%</span></div>
+        <div class="pr"><svg><use href="#i-check"/></svg>付费卡点集<span class="mono">100%</span></div>
+        <div class="pr"><svg><use href="#i-check"/></svg>续写分场大纲<span class="mono">100%</span></div>
+      </div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 3 Linear -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>Linear 风 <small>Linear-style</small></h3><p class="pg-feat">13px 紧凑行，编号 + 状态图标 + 标签胶囊，嵌入式主面板，靛紫强调色，深色最出味。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换（深色是它的招牌）</span><span class="c">与偏好冲突：行与行、面板四周都有 1px 细线；标签和状态图标带色</span></div>
+  <div class="pg-frame"><div class="mock s-ln">
+    <aside class="sb">
+      <div class="ws"><b>鲸</b>剧鲸<svg><use href="#i-chd"/></svg></div>
+      <div class="nv"><svg><use href="#i-inbox"/></svg>收件箱</div>
+      <div class="nv"><svg><use href="#i-status"/></svg>我的任务</div>
+      <div class="gh">工作区</div>
+      <div class="nv on"><svg><use href="#i-flask"/></svg>黄金测试集</div>
+      <div class="nv sub">海外情绪流短剧</div>
+      <div class="nv sub">情感短剧</div>
+      <div class="nv"><svg><use href="#i-layers"/></svg>技能</div>
+      <div class="nv"><svg><use href="#i-doc"/></svg>项目</div>
+    </aside>
+    <main class="mn">
+      <div class="bar"><span class="crumb">海外情绪流短剧</span><svg><use href="#i-chr"/></svg><span>草稿 a49141</span><span class="sp"></span><button class="gbtn">下载草稿</button><button class="pbtn">跑一次</button></div>
+      <div class="sum">
+        <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="3"/><circle cx="13" cy="13" r="10" fill="none" stroke="#5e6ad2" stroke-width="3"/></svg>
+        <div><div class="st">通过率 100% <span class="mut">比已发布 v56 高 3 个百分点</span></div><div class="mut">已完成 · 12/19 14:46 · 每题 3 次 · 1 条变好，0 条变差</div></div>
+      </div>
+      <div class="grp"><svg style="color:#f2994a"><use href="#i-up"/></svg>变好<span class="cnt">1</span></div>
+      <div class="row"><span class="id">GLD-12</span><svg><use href="#i-checkc"/></svg><span class="tt">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</span><span class="lab"><i></i>家宴立规矩集</span><span class="sc">0/3 → 3/3</span></div>
+      <div class="cmt"><span class="avt">v56</span><div class="ch"><b>v56</b> <span class="mut">第 2 次 · 判错</span><div class="bq">Graham（沉怒）：Who told you to sit down before your elders?</div><span class="mut">把「长辈」直译成了 elders</span></div></div>
+      <div class="grp" style="border-top:1px solid var(--bd)"><svg style="color:#5e6ad2"><use href="#i-checkc"/></svg>通过<span class="cnt">4</span></div>
+      <div class="row"><span class="id">GLD-01</span><svg><use href="#i-checkc"/></svg><span class="tt">第 1 集开篇</span><span class="sc">100%</span></div>
+      <div class="row"><span class="id">GLD-03</span><svg><use href="#i-checkc"/></svg><span class="tt">接上一集写中段</span><span class="sc">100%</span></div>
+      <div class="row"><span class="id">GLD-07</span><svg><use href="#i-checkc"/></svg><span class="tt">付费卡点集</span><span class="sc">100%</span></div>
+      <div class="row"><span class="id">GLD-09</span><svg><use href="#i-checkc"/></svg><span class="tt">续写分场大纲</span><span class="sc">100%</span></div>
+    </main>
+  </div></div>
+</article>
+
+<!-- 4 GitHub -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>GitHub Primer <small>GitHub Primer (Actions run summary)</small></h3><p class="pg-feat">处处是 1px 边框盒子，灰底主区，侧栏任务列表，成功绿勾 / 失败红叉，Markdown 摘要表。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span><span class="c">与偏好冲突：边框最多的一种；绿勾和红叉并排出现</span></div>
+  <div class="pg-frame"><div class="mock s-gh">
+    <div class="hd">
+      <div><div class="back"><svg><use href="#i-arr"/></svg>海外情绪流短剧 · 黄金测试集</div><div class="htl"><svg><use href="#i-checkc"/></svg><span>草稿 a49141</span><span class="n">#56</span></div></div>
+      <div class="hb"><button class="btn"><svg><use href="#i-down"/></svg>下载草稿</button><button class="btn pr">跑一次</button></div>
+    </div>
+    <div class="lay">
+      <nav class="side">
+        <div class="si on"><svg><use href="#i-home"/></svg>概要</div>
+        <div class="sh">用例</div>
+        <div class="si"><svg><use href="#i-checkc"/></svg>家宴立规矩集</div>
+        <div class="si"><svg><use href="#i-checkc"/></svg>第 1 集开篇</div>
+        <div class="si"><svg><use href="#i-checkc"/></svg>接上一集写中段</div>
+        <div class="si"><svg><use href="#i-checkc"/></svg>付费卡点集</div>
+        <div class="si"><svg><use href="#i-checkc"/></svg>续写分场大纲</div>
+        <div class="sh">运行详情</div>
+        <div class="si" style="color:var(--fg)"><svg style="color:var(--mut)"><use href="#i-clock"/></svg>用量</div>
+      </nav>
+      <div class="main">
+        <div class="box sum">
+          <div><div class="k">由 hexi 手动触发</div><div class="v">12/19 14:46</div></div>
+          <div><div class="k">状态</div><div class="v">已完成</div></div>
+          <div><div class="k">每题</div><div class="v">3 次</div></div>
+          <div><div class="k">变化</div><div class="v">1 变好 · 0 变差</div></div>
+        </div>
+        <div class="box">
+          <div class="bh">黄金测试集摘要</div>
+          <div class="md">
+            <h3>通过率 100%，比已发布 v56 高 3 个百分点</h3>
+            <table>
+              <tr><th>用例</th><th style="text-align:right">结果</th></tr>
+              <tr><td>家宴立规矩集：Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</td><td class="r">0/3 → 3/3</td></tr>
+              <tr><td>第 1 集开篇</td><td class="r">100%</td></tr>
+              <tr><td>接上一集写中段</td><td class="r">100%</td></tr>
+              <tr><td>付费卡点集</td><td class="r">100%</td></tr>
+              <tr><td>续写分场大纲</td><td class="r">100%</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="box">
+          <div class="bh">注释<span>1 个错误</span></div>
+          <div class="an"><svg><use href="#i-xc"/></svg><div><b>v56 的错误示例</b> <span class="p">家宴立规矩集 #第 2 次 判错</span><div>把「长辈」直译成了 elders</div><pre>Graham（沉怒）：Who told you to sit down before your elders?</pre></div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 5 Notion -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>Notion 文档 <small>Notion-like document</small></h3><p class="pg-feat">页面就是文档：图标 + 大标题、属性行、标注块、折叠块、分栏，几乎没有边框。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span></div>
+  <div class="pg-frame"><div class="mock s-no">
+    <div class="top"><span class="cr">黄金测试集</span><span class="sl">/</span><span class="cr">海外情绪流短剧</span><span class="sl">/</span><span class="cr">草稿 a49141</span><span class="sp"></span><span class="tx">编辑于 12/19</span><button class="nb ghost">下载草稿</button><button class="nb pri">跑一次</button><svg><use href="#i-more"/></svg></div>
+    <div class="pg">
+      <div class="icon"><svg viewBox="0 0 38 38"><path d="M14 4h10M15.5 4v10L6.5 30a2.5 2.5 0 0 0 2.2 3.7h20.6a2.5 2.5 0 0 0 2.2-3.7L22.5 14V4" fill="#e8e0f5" stroke="#8a63c4" stroke-width="2" stroke-linejoin="round"/><path d="M10 24h18l3.5 6.3a2 2 0 0 1-1.8 3H8.3a2 2 0 0 1-1.8-3z" fill="#a98ad8"/></svg></div>
+      <h1>草稿 a49141</h1>
+      <div class="pr"><span class="pk"><svg><use href="#i-status"/></svg>状态</span><span class="tag">已完成</span></div>
+      <div class="pr"><span class="pk"><svg><use href="#i-clock"/></svg>运行时间</span><span>2026年12月19日 14:46</span></div>
+      <div class="pr"><span class="pk"><svg><use href="#i-repeat"/></svg>每题次数</span><span>3</span></div>
+      <div class="callout"><svg><use href="#i-info"/></svg><div>通过率 <b>100%</b>，比已发布 v56 高 3 个百分点；1 条变好，0 条变差。</div></div>
+      <div class="tgl"><svg><use href="#i-tri"/></svg><div>家宴立规矩集：Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来<span class="mut">0/3 → 3/3</span></div></div>
+      <div class="tin"><div class="qt">v56 的错误示例 · 第 2 次判错<br>Graham（沉怒）：Who told you to sit down before your elders?<br><span class="mut">把「长辈」直译成了 elders</span></div></div>
+      <div class="cols">
+        <div><div class="bul">第 1 集开篇<span>100%</span></div><div class="bul">接上一集写中段<span>100%</span></div></div>
+        <div><div class="bul">付费卡点集<span>100%</span></div><div class="bul">续写分场大纲<span>100%</span></div></div>
+      </div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 6 Stripe -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>Stripe 控制台 <small>Stripe Dashboard</small></h3><p class="pg-feat">白底左导航，对象类型小字 + 大标题 + 状态胶囊，竖线分隔的要点栏，紫色主按钮。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>仅浅色（Stripe 后台的原生外观）</span><span class="c">与偏好冲突：紫色按钮 + 绿色胶囊 + 黄色提示，颜色偏多</span></div>
+  <div class="pg-frame"><div class="mock s-st">
+    <aside class="nav">
+      <div class="acct"><span class="lg">鲸</span>剧鲸</div>
+      <div class="ni"><svg><use href="#i-home"/></svg>首页</div>
+      <div class="ni"><svg><use href="#i-layers"/></svg>技能</div>
+      <div class="ni on"><svg><use href="#i-flask"/></svg>黄金测试集</div>
+      <div class="ni"><svg><use href="#i-chart"/></svg>报告</div>
+      <div class="ni"><svg><use href="#i-users"/></svg>成员</div>
+      <div class="ng">快捷方式</div>
+      <div class="ni"><svg><use href="#i-doc"/></svg>海外情绪流短剧</div>
+    </aside>
+    <main class="mn">
+      <div class="srch"><svg><use href="#i-search"/></svg>搜索</div>
+      <div class="kind"><svg><use href="#i-flask"/></svg>测试集运行 · 海外情绪流短剧</div>
+      <div class="hrow"><h1>草稿 a49141</h1><span class="pill">已完成<svg><use href="#i-check"/></svg></span><div class="acts"><button class="sbtn"><svg><use href="#i-down"/></svg>下载草稿</button><button class="pbtn">跑一次</button></div></div>
+      <div class="facts">
+        <div><div class="fk">通过率</div><div class="fv"><b>100%</b> <span class="up">+3%</span></div></div>
+        <div><div class="fk">变化</div><div class="fv">1 变好 · 0 变差</div></div>
+        <div><div class="fk">运行时间</div><div class="fv">12/19 14:46</div></div>
+        <div><div class="fk">每题</div><div class="fv">3 次</div></div>
+      </div>
+      <h2>变好的检查</h2>
+      <div class="tr"><div><div>Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div><div class="s">家宴立规矩集</div></div><span class="r"><span class="s">v56</span> 0/3 → <b>3/3</b></span></div>
+      <div class="banner"><svg><use href="#i-warn"/></svg><div><b>v56 的错误示例</b> · 第 2 次判错，把「长辈」直译成了 elders<code>Graham（沉怒）：Who told you to sit down before your elders?</code></div></div>
+      <h2>其余用例</h2>
+      <div class="kv">
+        <div class="kvr"><span>第 1 集开篇</span><span>100%</span></div>
+        <div class="kvr"><span>接上一集写中段</span><span>100%</span></div>
+        <div class="kvr"><span>付费卡点集</span><span>100%</span></div>
+        <div class="kvr"><span>续写分场大纲</span><span>100%</span></div>
+      </div>
+    </main>
+  </div></div>
+</article>
+
+<!-- 7 Editorial -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>杂志编辑排版 <small>Editorial Grid / Magazine</small></h3><p class="pg-feat">报头 + 衬线大标题、首字下沉、大号引语、分栏与细线，像在读一篇报道。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>仅浅色（纸面阅读感）</span><span class="c">与偏好冲突：靠细线分栏，文字量明显变多</span></div>
+  <div class="pg-frame"><div class="mock s-ed">
+    <div class="mast"><span>海外情绪流短剧</span><b>黄金测试集</b><span>12/19 14:46</span></div>
+    <div class="rule"></div>
+    <div class="kick">草稿 a49141 · 已完成 · 每题 3 次</div>
+    <h1>通过率 100%，<br>比已发布的 v56 高出 3 个百分点</h1>
+    <div class="dek">1 条变好，0 条变差。</div>
+    <div class="cols">
+      <div class="c1">
+        <p class="lede"><span class="dc">家</span>宴立规矩集里，Graham 训斥 Tessa 的那场戏是这一稿唯一的变化：英文台词不再把长幼尊卑直译过来，三次测试由 0/3 变为 3/3。</p>
+        <div class="btns"><button class="k">跑一次</button><button class="u">下载草稿</button></div>
+      </div>
+      <div class="c2">
+        <blockquote>“Who told you to sit down before your elders?”</blockquote>
+        <div class="cap"><b>v56 的错误示例</b>，第 2 次判错。Graham（沉怒）这句把「长辈」直译成了 elders。</div>
+      </div>
+    </div>
+    <div class="also"><span class="h">同样通过</span>
+      <div><b>100%</b>第 1 集开篇</div><div><b>100%</b>接上一集写中段</div><div><b>100%</b>付费卡点集</div><div><b>100%</b>续写分场大纲</div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 8 Swiss -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>瑞士国际主义 2.0 <small>Swiss Modernism 2.0 (International Typographic)</small></h3><p class="pg-feat">巨号数字压住版面，四栏严格网格，全部左对齐，黑色粗分隔线加一块红。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>仅浅色</span><span class="c">与偏好冲突：粗黑分隔线是骨架，红色作强调</span></div>
+  <div class="pg-frame"><div class="mock s-sw">
+    <div class="g"><div><b>黄金测试集</b></div><div>海外情绪流短剧</div><div>草稿 a49141<br>已完成</div><div>12/19 14:46<br>每题 3 次</div></div>
+    <div class="bigrow"><div class="big">100%</div><div class="side"><div class="red"></div>通过率<br>比已发布 v56<br>高 3 个百分点</div></div>
+    <div class="g"><div><span class="n">1</span>条变好</div><div><span class="n">0</span>条变差</div><div class="s2"><b>家宴立规矩集</b><br>Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来<br><b>0/3 <span class="ar">→</span> 3/3</b></div></div>
+    <div class="g thin gap"><div><b>v56 的错误示例</b><br>第 2 次 判错</div><div class="s3">Graham（沉怒）：Who told you to sit down before your elders?<br>把「长辈」直译成了 elders</div></div>
+    <div class="g thin gap"><div>第 1 集开篇<br><b>100%</b></div><div>接上一集写中段<br><b>100%</b></div><div>付费卡点集<br><b>100%</b></div><div>续写分场大纲<br><b>100%</b></div></div>
+    <div class="btns"><button class="k">跑一次</button><button class="o">下载草稿</button></div>
+  </div></div>
+</article>
+
+<!-- 9 E-Ink -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>电子墨水 / 纸张 <small>E-Ink / Paper</small></h3><p class="pg-feat">只有黑白灰，无阴影无动效，抖动网点表示灰度，点线引导，反白小节头。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>仅浅色（纸面）</span><span class="c">与偏好冲突：黑色描边偏粗</span></div>
+  <div class="pg-frame"><div class="mock s-ei">
+    <div class="status"><span>14:46</span><span>黄金测试集</span><span class="bat"><i></i>82%</span></div>
+    <div class="hd"><span class="back">‹</span><div><div class="h">草稿 a49141</div><div class="sub">海外情绪流短剧 · 已完成 · 12/19 14:46 · 每题 3 次</div></div></div>
+    <div class="hero">
+      <div class="big">100%</div>
+      <div class="bars">
+        <div class="br"><span>草稿</span><i style="--w:100%"></i><span>100%</span></div>
+        <div class="br"><span>v56</span><i class="d" style="--w:97%"></i><span>97%</span></div>
+        <div class="line">通过率比已发布 v56 高 3 个百分点；1 条变好，0 条变差</div>
+      </div>
+    </div>
+    <div class="sec"><span>变好 · 家宴立规矩集</span><span>0/3 → 3/3</span></div>
+    <div class="item"><div>Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div></div>
+    <div class="quote"><b>v56 的错误示例 · 第 2 次 判错</b><br>“Graham（沉怒）：Who told you to sit down before your elders?”<br>把「长辈」直译成了 elders</div>
+    <div class="lst">
+      <div class="r">第 1 集开篇<i></i>100%</div>
+      <div class="r">接上一集写中段<i></i>100%</div>
+      <div class="r">付费卡点集<i></i>100%</div>
+      <div class="r">续写分场大纲<i></i>100%</div>
+    </div>
+    <div class="foot"><button class="b f">跑一次</button><button class="b">下载草稿</button><span class="pgn">1 / 1</span></div>
+  </div></div>
+</article>
+
+<!-- 10 Executive -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>高管仪表盘 <small>Executive Dashboard</small></h3><p class="pg-feat">KPI 大数字卡 + 环形图 + 涨跌徽标，蓝色主色，一屏看结论。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span><span class="c">与偏好冲突：蓝色主色 + 绿色上涨 + 红色错误，同屏多色</span></div>
+  <div class="pg-frame"><div class="mock s-ex">
+    <div class="hd"><div><div class="h">黄金测试集 · 海外情绪流短剧</div><div class="s">草稿 a49141 · 已完成 · 12/19 14:46</div></div><div class="acts"><button class="sec">下载草稿</button><button class="pri">跑一次</button></div></div>
+    <div class="kpis">
+      <div class="kpi"><div class="kl"><i></i>通过率</div><div class="kv">100%</div><span class="kd up">▲ 3 个百分点</span></div>
+      <div class="kpi"><div class="kl"><i style="background:#16a34a"></i>变好</div><div class="kv">1</div><span class="kd up">▲ 1 条</span></div>
+      <div class="kpi"><div class="kl"><i style="background:#f59e0b"></i>变差</div><div class="kv">0</div><span class="kd">持平</span></div>
+      <div class="kpi"><div class="kl"><i style="background:#8b5cf6"></i>每题</div><div class="kv">3 次</div><span class="kd">重复验证</span></div>
+    </div>
+    <div class="row2">
+      <div class="panel">
+        <div class="pt">通过率<span>对比 v56</span></div>
+        <div class="donut"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="40" fill="none" stroke="var(--bd)" stroke-width="12"/><circle cx="52" cy="52" r="40" fill="none" stroke="var(--blue)" stroke-width="12" stroke-dasharray="251.3" stroke-dashoffset="0" transform="rotate(-90 52 52)"/></svg><b>100%</b></div>
+        <div class="lg">
+          <div class="lr"><span>草稿</span><i style="--w:100%;--c:var(--blue)"></i><b>100%</b></div>
+          <div class="lr"><span>v56</span><i style="--w:97%;--c:var(--blue2)"></i><b>97%</b></div>
+        </div>
+      </div>
+      <div class="panel chg">
+        <div class="pt">重点变化<span>1 条</span></div>
+        <span class="tag">家宴立规矩集</span>
+        <div class="t">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div>
+        <div class="prog"><span>v56 0/3</span><div class="p"><i></i><i></i><i></i></div><span>草稿 3/3</span><div class="p full"><i></i><i></i><i></i></div></div>
+        <div class="err"><b>v56 的错误示例 · 第 2 次判错</b><code>Graham（沉怒）：Who told you to sit down before your elders?</code>把「长辈」直译成了 elders</div>
+      </div>
+    </div>
+    <div class="cases">
+      <div class="cs"><span class="n">第 1 集开篇</span><b>100%</b><i></i></div>
+      <div class="cs"><span class="n">接上一集写中段</span><b>100%</b><i></i></div>
+      <div class="cs"><span class="n">付费卡点集</span><b>100%</b><i></i></div>
+      <div class="cs"><span class="n">续写分场大纲</span><b>100%</b><i></i></div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 11 Data-dense -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>高密度数据面板 <small>Data-Dense Dashboard</small></h3><p class="pg-feat">11px 字号、表格网格线、等宽数字、多面板拼接加状态栏，一屏信息量最大。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span><span class="c">与偏好冲突：字多、格线多，与少字少线正相反</span></div>
+  <div class="pg-frame"><div class="mock s-dd">
+    <div class="tb"><span class="crumb">黄金测试集 / 海外情绪流短剧 / <b>a49141</b></span><span class="chip">已完成</span><span class="sp"></span><span class="t">12/19 14:46</span><button class="b"><svg><use href="#i-down"/></svg>下载草稿</button><button class="b pri"><svg><use href="#i-play"/></svg>跑一次</button></div>
+    <div class="stats">
+      <div><span class="l">通过率</span><span class="v">100.0%</span></div>
+      <div><span class="l">v56</span><span class="v">97.0%</span></div>
+      <div><span class="l">差值</span><span class="v pos">+3.0pt</span></div>
+      <div><span class="l">变好</span><span class="v">1</span></div>
+      <div><span class="l">变差</span><span class="v">0</span></div>
+      <div><span class="l">每题</span><span class="v">3×</span></div>
+    </div>
+    <div class="pn">
+      <div class="ph">用例明细<span>5 行 · 按差值排序</span></div>
+      <table>
+        <colgroup><col style="width:92px"><col><col style="width:40px"><col style="width:40px"><col style="width:30px"><col style="width:44px"><col style="width:44px"></colgroup>
+        <tr><th>用例</th><th>检查</th><th class="n">v56</th><th class="n">草稿</th><th class="n">差</th><th>v56 ×3</th><th>草稿 ×3</th></tr>
+        <tr class="hl"><td>家宴立规矩集</td><td>Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</td><td class="n">0/3</td><td class="n">3/3</td><td class="n pos">+3</td><td><div class="runs"><i class="f"></i><i class="f"></i><i class="f"></i></div></td><td><div class="runs"><i></i><i></i><i></i></div></td></tr>
+        <tr><td>第 1 集开篇</td><td>全部检查</td><td class="n">100%</td><td class="n">100%</td><td class="n">0</td><td><div class="runs"><i></i><i></i><i></i></div></td><td><div class="runs"><i></i><i></i><i></i></div></td></tr>
+        <tr><td>接上一集写中段</td><td>全部检查</td><td class="n">100%</td><td class="n">100%</td><td class="n">0</td><td><div class="runs"><i></i><i></i><i></i></div></td><td><div class="runs"><i></i><i></i><i></i></div></td></tr>
+        <tr><td>付费卡点集</td><td>全部检查</td><td class="n">100%</td><td class="n">100%</td><td class="n">0</td><td><div class="runs"><i></i><i></i><i></i></div></td><td><div class="runs"><i></i><i></i><i></i></div></td></tr>
+        <tr><td>续写分场大纲</td><td>全部检查</td><td class="n">100%</td><td class="n">100%</td><td class="n">0</td><td><div class="runs"><i></i><i></i><i></i></div></td><td><div class="runs"><i></i><i></i><i></i></div></td></tr>
+      </table>
+    </div>
+    <div class="two">
+      <div class="pn">
+        <div class="ph">v56 的错误示例<span>家宴立规矩集 · 第 2 次</span></div>
+        <div class="log">
+          <div class="ll"><span class="ln">判定</span><span class="neg">判错</span></div>
+          <div class="ll"><span class="ln">检查</span><span>英文台词没有把长幼尊卑直译过来</span></div>
+          <div class="ll"><span class="ln">原文</span><span>Graham（沉怒）：Who told you to sit down before your <mark>elders</mark>?</span></div>
+          <div class="ll"><span class="ln">原因</span><span>把「长辈」直译成了 elders</span></div>
+        </div>
+      </div>
+      <div class="pn">
+        <div class="ph">通过率</div>
+        <div class="hist">
+          <div class="hb"><span>v56</span><i style="--w:97%"></i><b>97.0</b></div>
+          <div class="hb"><span>草稿</span><i style="--w:100%"></i><b>100.0</b></div>
+          <div class="hb"><span>变好</span><i style="--w:20%"></i><b>1/5</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="sbar"><span>5 个用例</span><span>每题 3 次</span><span>1 条变好 · 0 条变差</span><span style="margin-left:auto">草稿 a49141</span></div>
+  </div></div>
+</article>
+
+<!-- 12 Bento -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>便当盒网格 <small>Bento Box Grid</small></h3><p class="pg-feat">大圆角块拼成不规则网格，块的大小就是重要性，块之间靠间距不靠线。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span></div>
+  <div class="pg-frame"><div class="mock s-bn">
+    <div class="hd"><div><b>草稿 a49141</b><span>海外情绪流短剧 · 已完成 · 12/19 14:46 · 每题 3 次</span></div><div class="acts"><button class="pb l">下载草稿</button><button class="pb k">跑一次</button></div></div>
+    <div class="grid">
+      <div class="t a"><span class="lab">通过率</span><div class="big">100<small>%</small></div><p>比已发布 v56 <b>高 3 个百分点</b></p></div>
+      <div class="t b"><span class="lab">变好 · 家宴立规矩集</span><div class="tx">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div><div class="sc"><span>0/3</span><svg><use href="#i-arr"/></svg>3/3</div></div>
+      <div class="t c"><span class="lab">变好</span><div class="n">1</div></div>
+      <div class="t c"><span class="lab">变差</span><div class="n">0</div></div>
+      <div class="t e"><span class="lab">v56 的错误示例 · 第 2 次判错</span><div class="q">Graham（沉怒）：Who told you to sit down before your elders?</div><div class="r">把「长辈」直译成了 elders</div></div>
+      <div class="t f"><span class="lab">其余用例</span><ul><li>第 1 集开篇<span>100%</span></li><li>接上一集写中段<span>100%</span></li><li>付费卡点集<span>100%</span></li><li>续写分场大纲<span>100%</span></li></ul></div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 13 Scandinavian -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>北欧柔和极简 <small>Scandinavian Soft Minimal</small></h3><p class="pg-feat">暖灰底，低饱和鼠尾草绿与赭黄，大圆角、轻字重、大量留白，几乎无线。</p></div><span class="pg-fit">✅ 适合</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span></div>
+  <div class="pg-frame"><div class="mock s-sc">
+    <div class="hd"><div><div class="ey">海外情绪流短剧</div><h1>草稿 a49141</h1><div class="meta">已完成 · 12/19 14:46 · 每题 3 次</div></div><div class="acts"><button class="gh">下载草稿</button><button class="so">跑一次</button></div></div>
+    <div class="hero">
+      <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="32" cy="32" r="28" fill="none" stroke="var(--sage)" stroke-width="3" stroke-linecap="round"/></svg>
+      <div><div class="big">100<span>%</span></div><div class="meta">通过率，比已发布 v56 高 3 个百分点</div><div class="chips"><span class="chip s">1 条变好</span><span class="chip">0 条变差</span></div></div>
+    </div>
+    <div class="card">
+      <div class="ct"><div><div class="s">家宴立规矩集</div><div class="t">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div></div><div class="pair"><span>0/3</span>→<i></i>3/3</div></div>
+      <div class="ex"><span class="h">v56 的错误示例 · 第 2 次判错</span><div class="q">Graham（沉怒）：Who told you to sit down before your elders?</div>把「长辈」直译成了 elders</div>
+    </div>
+    <div class="cases"><div>第 1 集开篇<span>100%</span></div><div>接上一集写中段<span>100%</span></div><div>付费卡点集<span>100%</span></div><div>续写分场大纲<span>100%</span></div></div>
+  </div></div>
+</article>
+
+    </div>
+  </section>
+
+  <!-- ============== ⚠️ ============== -->
+  <section class="pg-group" data-fit="mid">
+    <h2>⚠️ 局部可用 · 3 种</h2>
+    <p>整体不合适，但某个部件可以借（命令面板、快捷键提示、分组列表）。</p>
+    <div class="pg-grid">
+
+<!-- 14 Apple -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>苹果 HIG <small>Apple HIG</small></h3><p class="pg-feat">分组圆角列表、系统蓝色调、彩色图标方块、半像素分隔线、大标题。</p></div><span class="pg-fit">⚠️ 局部</span></div>
+  <div class="pg-meta"><span>浅色 / 深色，跟随切换</span><span class="c">与偏好冲突：图标方块彩色；更像移动端设置页，桌面后台密度不够</span></div>
+  <div class="pg-frame"><div class="mock s-ap">
+    <div class="nav"><span><svg><use href="#i-chr"/></svg>测试集</span><span>下载草稿</span></div>
+    <div class="lt">草稿 a49141</div>
+    <div class="ls">海外情绪流短剧 · 已完成 · 12/19 14:46</div>
+    <div class="cols">
+      <div>
+        <div class="grp">
+          <div class="cell"><div class="grow"><div class="big">100%</div><div class="sub">通过率，比已发布 v56 高 3 个百分点</div></div></div>
+          <div class="cell"><div class="grow">1 条变好，0 条变差</div><span class="val">每题 3 次</span></div>
+        </div>
+        <div class="gh">变好的检查</div>
+        <div class="grp">
+          <div class="cell ic" style="align-items:flex-start"><span class="ico" style="background:var(--or)"><svg><use href="#i-up"/></svg></span><div class="grow"><div style="display:flex;justify-content:space-between"><span>家宴立规矩集</span><span class="val">0/3 → 3/3</span></div><div class="sub">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div></div></div>
+          <div class="cell q"><div class="grow"><div class="sub" style="margin:0 0 2px">v56 的错误示例 · 第 2 次 判错</div>Graham（沉怒）：Who told you to sit down before your elders?<i>把「长辈」直译成了 elders</i></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="gh">全部通过</div>
+        <div class="grp">
+          <div class="cell ic"><span class="ico" style="background:var(--ok)"><svg><use href="#i-check"/></svg></span><div class="grow">第 1 集开篇</div><span class="val">100%</span><svg class="chev"><use href="#i-chr"/></svg></div>
+          <div class="cell ic"><span class="ico" style="background:var(--ok)"><svg><use href="#i-check"/></svg></span><div class="grow">接上一集写中段</div><span class="val">100%</span><svg class="chev"><use href="#i-chr"/></svg></div>
+          <div class="cell ic"><span class="ico" style="background:var(--ok)"><svg><use href="#i-check"/></svg></span><div class="grow">付费卡点集</div><span class="val">100%</span><svg class="chev"><use href="#i-chr"/></svg></div>
+          <div class="cell ic"><span class="ico" style="background:var(--ok)"><svg><use href="#i-check"/></svg></span><div class="grow">续写分场大纲</div><span class="val">100%</span><svg class="chev"><use href="#i-chr"/></svg></div>
+        </div>
+        <div class="ft">每题跑 3 次，3 次都对才算通过。</div>
+        <button class="fill">跑一次</button>
+      </div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 15 Terminal -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>终端 / 命令行 <small>Terminal / CLI</small></h3><p class="pg-feat">等宽字体、提示符、符号代替图标、ANSI 配色，快捷键就是按钮。</p></div><span class="pg-fit">⚠️ 局部</span></div>
+  <div class="pg-meta"><span>仅深色（原生）</span><span class="c">与偏好冲突：绿勾、黄箭头、红色错误等 ANSI 多色</span></div>
+  <div class="pg-frame"><div class="mock s-tm">
+    <div class="bar"><i></i><i></i><i></i><span>novel — golden — 80×24</span></div>
+    <div class="sc">
+      <div><span class="p">❯</span> novel golden run <span class="c">--skill</span> 海外情绪流短剧 <span class="c">--draft</span> a49141 <span class="c">-n</span> 3</div>
+      <div class="d">  草稿 a49141 · 已完成 · 12/19 14:46 · 每题 3 次</div>
+      <br>
+      <div>  通过率 <b>100%</b>  <span class="d">(v56 97%)</span>  <span class="p">+3pt</span>    变好 <b>1</b>  变差 <b>0</b></div>
+      <br>
+      <div class="row"><span class="y">▲</span><span><b>家宴立规矩集</b></span><span class="n"><span class="d">0/3</span> → <span class="p">3/3</span></span></div>
+      <div class="ind">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div>
+      <div class="ind"><div class="box"><span class="m">v56 的错误示例</span> <span class="d">第 2 次</span> <span class="r">判错</span><br><span class="d">&gt;</span> Graham（沉怒）：Who told you to sit down before your elders?<br><span class="d">↳</span> 把「长辈」直译成了 elders</div></div>
+      <div class="row"><span class="p">✓</span><span>第 1 集开篇</span><span class="n">100%</span></div>
+      <div class="row"><span class="p">✓</span><span>接上一集写中段</span><span class="n">100%</span></div>
+      <div class="row"><span class="p">✓</span><span>付费卡点集</span><span class="n">100%</span></div>
+      <div class="row"><span class="p">✓</span><span>续写分场大纲</span><span class="n">100%</span></div>
+      <div class="keys"><span><span class="k">r</span> 跑一次</span><span><span class="k">d</span> 下载草稿</span><span class="d"><span class="k">q</span> 退出</span></div>
+      <div style="margin-top:6px"><span class="p">❯</span> <span class="cur"></span></div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 16 Raycast -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>Raycast 深色 <small>Raycast-style dark</small></h3><p class="pg-feat">悬浮窗、顶部搜索、左列表右详情、底部动作栏，⌘K 弹出动作面板。</p></div><span class="pg-fit">⚠️ 局部</span></div>
+  <div class="pg-meta"><span>仅深色（原生）</span><span class="c">与偏好冲突：图标方块彩色；整体只适合做命令面板</span></div>
+  <div class="pg-frame"><div class="mock s-rc">
+    <div class="win">
+      <div class="srch"><span class="bk"><svg><use href="#i-chr"/></svg></span><span class="ph">搜索用例…</span><span class="dd">草稿 a49141<svg><use href="#i-chd"/></svg></span></div>
+      <div class="bd">
+        <div class="lst">
+          <div class="sec">变好 · 1</div>
+          <div class="it on"><span class="ico" style="background:linear-gradient(135deg,#ff9f43,#ee5a24)"><svg><use href="#i-up"/></svg></span><span class="tt">家宴立规矩集</span><span class="tg">0/3 → 3/3</span></div>
+          <div class="sec">通过 · 4</div>
+          <div class="it"><span class="ico" style="background:linear-gradient(135deg,#5a6b7f,#3d4a5a)"><svg><use href="#i-check"/></svg></span><span class="tt">第 1 集开篇</span><span class="acc">100%</span></div>
+          <div class="it"><span class="ico" style="background:linear-gradient(135deg,#5a6b7f,#3d4a5a)"><svg><use href="#i-check"/></svg></span><span class="tt">接上一集写中段</span><span class="acc">100%</span></div>
+          <div class="it"><span class="ico" style="background:linear-gradient(135deg,#5a6b7f,#3d4a5a)"><svg><use href="#i-check"/></svg></span><span class="tt">付费卡点集</span><span class="acc">100%</span></div>
+          <div class="it"><span class="ico" style="background:linear-gradient(135deg,#5a6b7f,#3d4a5a)"><svg><use href="#i-check"/></svg></span><span class="tt">续写分场大纲</span><span class="acc">100%</span></div>
+        </div>
+        <div class="dt">
+          <h4>Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</h4>
+          <p>v56 的错误示例 · 第 2 次判错</p>
+          <div class="q">Graham（沉怒）：Who told you to sit down before your elders?</div>
+          <p>把「长辈」直译成了 elders</p>
+          <div class="md">
+            <div class="mr"><span>通过率</span><span>100%（比 v56 高 3 个百分点）</span></div>
+            <div class="mr"><span>变化</span><span>1 条变好，0 条变差</span></div>
+            <div class="mr"><span>运行</span><span>已完成 · 12/19 14:46 · 每题 3 次</span></div>
+          </div>
+          <div class="ap">
+            <div class="ai on"><svg><use href="#i-play"/></svg><span>跑一次</span><span class="kb"><i>↵</i></span></div>
+            <div class="ai"><svg><use href="#i-down"/></svg><span>下载草稿</span><span class="kb"><i>⌘</i><i>D</i></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bar"><span class="lgo"></span><span>海外情绪流短剧 · 黄金测试集</span><span class="sp"></span><b>跑一次</b><span class="kb"><i>↵</i></span><span class="dv"></span><b>动作</b><span class="kb"><i>⌘</i><i>K</i></span></div>
+    </div>
+  </div></div>
+</article>
+
+    </div>
+  </section>
+
+  <!-- ============== ❌ ============== -->
+  <section class="pg-group" data-fit="no">
+    <h2>❌ 不适合 · 3 种</h2>
+    <p>放在这里做对照：一眼能认出的「流行风格」，但和工具型后台的需求相反。</p>
+    <div class="pg-grid">
+
+<!-- 17 Glass -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>玻璃拟态 <small>Glassmorphism</small></h3><p class="pg-feat">鲜艳渐变底 + 发光彩球，磨砂半透明面板，白色描边与顶部高光。</p></div><span class="pg-fit">❌ 不适合</span></div>
+  <div class="pg-meta"><span>单一外观（不随切换）</span><span class="c">与偏好冲突：高饱和背景，文字对比度随底色起伏</span></div>
+  <div class="pg-frame"><div class="mock s-gl">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <div class="pn main">
+      <div class="hd"><div><b>草稿 a49141</b><span class="pill">已完成</span><p>海外情绪流短剧 · 12/19 14:46 · 每题 3 次</p></div><div class="acts"><button class="g">下载草稿</button><button class="w">跑一次</button></div></div>
+      <div class="top">
+        <div class="sub ring"><svg viewBox="0 0 108 108"><defs><linearGradient id="glg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffd1f0"/></linearGradient></defs><circle cx="54" cy="54" r="44" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle cx="54" cy="54" r="44" fill="none" stroke="url(#glg)" stroke-width="10"/></svg><b>100%</b></div>
+        <div class="sub"><div class="s">通过率</div><div class="vd">比已发布 v56 高 3 个百分点<br>1 条变好，0 条变差</div><div class="s" style="margin-top:8px">家宴立规矩集</div><div class="vd">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div><div class="sc"><span>0/3 →</span> 3/3</div></div>
+      </div>
+      <div class="sub"><div class="s">v56 的错误示例 · 第 2 次判错</div><div class="q">Graham（沉怒）：Who told you to sit down before your elders?</div>把「长辈」直译成了 elders</div>
+      <div class="chips"><div>第 1 集开篇<span>100%</span></div><div>接上一集写中段<span>100%</span></div><div>付费卡点集<span>100%</span></div><div>续写分场大纲<span>100%</span></div></div>
+    </div>
+  </div></div>
+</article>
+
+<!-- 18 Neubrutalism -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>新粗野主义 <small>Neubrutalism</small></h3><p class="pg-feat">3px 黑边、硬投影、撞色色块、超粗字重，外加歪贴的贴纸。</p></div><span class="pg-fit">❌ 不适合</span></div>
+  <div class="pg-meta"><span>单一外观（不随切换）</span><span class="c">与偏好冲突：粗黑边框 + 多种高饱和色，正好反着来</span></div>
+  <div class="pg-frame"><div class="mock s-nb">
+    <div class="c hd"><div><h3>草稿 a49141</h3><p>海外情绪流短剧 · 12/19 14:46 · 每题 3 次</p></div><span class="stk">已完成!</span></div>
+    <div class="c pct"><div class="n">100%</div><p>通过率，比已发布 v56 高 3 个百分点</p><span class="tag">1 条变好</span><span class="tag">0 条变差</span></div>
+    <div class="c imp"><span class="k">家宴立规矩集</span><div class="t">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div><div class="sc">0/3 → 3/3</div></div>
+    <div class="c err"><span class="k">v56 的错误示例 · 第 2 次判错</span><code>Graham（沉怒）：Who told you to sit down before your elders?</code><p>把「长辈」直译成了 elders</p></div>
+    <div class="c cases" style="grid-column:1/-1"><div>第 1 集开篇<span>100%</span></div><div>接上一集写中段<span>100%</span></div><div>付费卡点集<span>100%</span></div><div>续写分场大纲<span>100%</span></div></div>
+    <div class="btns"><button class="btn">下载草稿</button><button class="btn p">跑一次</button></div>
+  </div></div>
+</article>
+
+<!-- 19 Claymorphism -->
+<article class="pg-tile" tabindex="0">
+  <div class="pg-th"><div><h3>黏土拟态 <small>Claymorphism</small></h3><p class="pg-feat">粉彩底，鼓起来的大圆角块，内外双阴影，圆体粗字，像捏出来的橡皮泥。</p></div><span class="pg-fit">❌ 不适合</span></div>
+  <div class="pg-meta"><span>单一外观（不随切换）</span><span class="c">与偏好冲突：彩色块多、造型占地方，信息密度低</span></div>
+  <div class="pg-frame"><div class="mock s-cl">
+    <div class="hd"><span class="blob"></span><div><b>草稿 a49141 · 已完成</b><p>海外情绪流短剧 · 12/19 14:46 · 每题 3 次</p></div></div>
+    <div class="cl pct"><div class="n">100%</div><p>通过率，比已发布 v56 高 3 个百分点</p><span class="tg">1 条变好 · 0 条变差</span></div>
+    <div class="rt">
+      <div class="cl imp"><div class="s">家宴立规矩集</div><div class="t">Graham 训斥 Tessa 时，英文台词没有把长幼尊卑直译过来</div><div class="sc">0/3 → 3/3</div></div>
+      <div class="cl err"><div class="s">v56 的错误示例 · 第 2 次判错</div><code>Graham（沉怒）：Who told you to sit down before your elders?</code><p>把「长辈」直译成了 elders</p></div>
+    </div>
+    <div class="ft"><div class="cases"><span>第 1 集开篇 100%</span><span>接上一集写中段 100%</span><span>付费卡点集 100%</span><span>续写分场大纲 100%</span></div><button class="btn l">下载草稿</button><button class="btn">跑一次</button></div>
+  </div></div>
+</article>
+
+    </div>
+  </section>
+
+  <p class="pg-foot">全部离线渲染，不加载任何外部字体或图片。Geist、Inter、Söhne、SF Pro、Helvetica Neue 等品牌字体都用系统字体近似（-apple-system / PingFang SC / SF Mono / Menlo / 宋体），所以字形会比真实产品略有出入，配色、间距、组件形态按原风格还原。「浅色 / 深色」开关只影响两种模式都原生支持的风格；只有一种原生外观的会保持不变，并在卡片上注明。</p>
+</div>
+
+<div class="pg-ov" hidden>
+  <div class="pg-ovbox" role="dialog" aria-modal="true" aria-label="放大预览">
+    <div class="pg-ovhd"><div><b class="pg-ovt"></b><span class="pg-ove"></span></div><button class="pg-ovx">关闭（Esc）</button></div>
+    <div class="pg-stage"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var tbtn=document.querySelector('.pg-theme');
+  function setTheme(d){
+    root.classList.toggle('dark',d);
+    tbtn.setAttribute('aria-pressed',String(d));
+    tbtn.querySelector('span').textContent=d?'深色':'浅色';
+    try{localStorage.setItem('sp-theme',d?'dark':'light')}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('sp-theme')}catch(e){}
+  setTheme(saved?saved==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+  tbtn.addEventListener('click',function(){setTheme(!root.classList.contains('dark'))});
+
+  var chips=[].slice.call(document.querySelectorAll('.pg-chip'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
+    var f=c.dataset.f;
+    document.querySelectorAll('.pg-group').forEach(function(g){g.hidden=!(f==='all'||g.dataset.fit===f)});
+    fit();
+  })});
+
+  function fit(){
+    document.querySelectorAll('.pg-frame').forEach(function(fr){
+      var m=fr.firstElementChild;var w=fr.clientWidth;
+      if(w>0)m.style.zoom=Math.min(1.12,w/560);
+    });
+  }
+  window.addEventListener('resize',fit);fit();
+
+  var ov=document.querySelector('.pg-ov'),stage=ov.querySelector('.pg-stage'),lastTile=null;
+  function open(tile){
+    lastTile=tile;
+    var h=tile.querySelector('h3');
+    ov.querySelector('.pg-ovt').textContent=h.firstChild.textContent.trim();
+    ov.querySelector('.pg-ove').textContent=h.querySelector('small').textContent;
+    var m=tile.querySelector('.mock').cloneNode(true);
+    var z=Math.min(1000,window.innerWidth-40)/560;
+    m.style.zoom=z;
+    stage.innerHTML='';stage.appendChild(m);
+    ov.hidden=false;document.body.style.overflow='hidden';
+    ov.querySelector('.pg-ovx').focus();
+  }
+  function close(){ov.hidden=true;stage.innerHTML='';document.body.style.overflow='';if(lastTile)lastTile.focus()}
+  document.querySelectorAll('.pg-tile').forEach(function(t){
+    t.addEventListener('click',function(){open(t)});
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(t)}});
+  });
+  ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.pg-ovx'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)close()});
+})();
+</script>
+</body>
+</html>
