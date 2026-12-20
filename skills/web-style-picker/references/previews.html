@@ -26032,6 +26032,9 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
   box-shadow: 0 0 8px rgba(96, 165, 250, .8);
 }
 
+.pg-cp{border:0;background:transparent;color:inherit;opacity:.6;font:inherit;font-size:11px;padding:2px 6px;border-radius:6px;cursor:pointer}
+.pg-cp:hover{opacity:1;background:rgba(127,127,127,.15)}
+.pg-ovprompt{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#18181b;color:#e4e4e7;font:12px/1.55 "SF Mono",ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;max-height:9em;overflow:auto;user-select:text}
 </style>
 </head>
 <body>
@@ -26082,7 +26085,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">冷灰侧栏嵌套精密画布，靛蓝点缀与高密度微状态圆点列表</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#linear</code>
+      <code class="pg-id">#linear</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26127,7 +26130,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯黑白极简几何网格，斜杠面包屑、等宽大数字与锐利细边</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#vercel-geist</code>
+      <code class="pg-id">#vercel-geist</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26172,7 +26175,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">极低边框留白文档画布，暖灰 Callout 提示块与柔和粉彩标签</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#notion</code>
+      <code class="pg-id">#notion</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26217,7 +26220,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">冰蓝浅灰画布配多层微阴影白卡、电光紫主色与迷你折线图</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#stripe-dashboard</code>
+      <code class="pg-id">#stripe-dashboard</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -26262,7 +26265,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">经典仓库顶栏配珊瑚橙激活条、边框列表盒与草绿主操作按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#github-primer</code>
+      <code class="pg-id">#github-primer</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26307,7 +26310,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">Zinc 灰阶外框承载 12px 精致白卡，分段标签与极简黑白按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#shadcn-ui</code>
+      <code class="pg-id">#shadcn-ui</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26352,7 +26355,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗色红紫氛围壁纸上的磨砂命令浮窗，赤红焦点与快捷键帽</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#raycast</code>
+      <code class="pg-id">#raycast</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -26397,7 +26400,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">经典深蓝顶栏配灰底白卡，表格式结构列表与标准描边语义标签</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#ant-design</code>
+      <code class="pg-id">#ant-design</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26442,7 +26445,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">清新钴蓝亮顶栏与灰底填色输入框，无描边柔和胶囊状态标签</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#arco-design</code>
+      <code class="pg-id">#arco-design</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26487,7 +26490,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">全直角 0px 建筑网格，黑底顶栏、Plex 字体与底线输入框</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#ibm-carbon</code>
+      <code class="pg-id">#ibm-carbon</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26532,7 +26535,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">分组浅灰底配 12px 纯白内嵌列表，毛玻璃分段顶栏与系统蓝胶囊</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#apple-hig</code>
+      <code class="pg-id">#apple-hig</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26577,7 +26580,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">红黄绿交通灯原生 macOS 分栏窗口，通透侧边栏与高亮蓝选态</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#apple-native-experience</code>
+      <code class="pg-id">#apple-native-experience</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26622,7 +26625,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">淡紫动态色调无边框大圆角卡片，胶囊导航指示器与跑道形主按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#material-3</code>
+      <code class="pg-id">#material-3</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26667,7 +26670,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">柔和云母冷调微光背景、8px 轻浮卡片与标志性蓝底边线输入框</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#fluent-2</code>
+      <code class="pg-id">#fluent-2</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26712,7 +26715,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深黑商家顶栏配 12px 纯白卡片，微立体深炭主按钮与柔和状态徽章</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#shopify-polaris</code>
+      <code class="pg-id">#shopify-polaris</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -26757,7 +26760,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">冷静工具灰 4px 规整面板，高饱和实色状态块与胶囊轮廓双按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#adobe-spectrum</code>
+      <code class="pg-id">#adobe-spectrum</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26802,7 +26805,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">柔和 16px 悬浮圆角卡片、钴紫表现力主色与轻快粉彩胶囊标签</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#adobe-spectrum-2</code>
+      <code class="pg-id">#adobe-spectrum-2</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26855,7 +26858,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">32px 紧致顶栏与 1px 格线，等宽表格配柱状图</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#data-dense-dashboard</code>
+      <code class="pg-id">#data-dense-dashboard</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26900,7 +26903,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">大留白配 44px 巨幅指标与绿趋势线，低噪摘要</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#executive-dashboard</code>
+      <code class="pg-id">#executive-dashboard</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -26945,7 +26948,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗黑座舱配脉冲 LIVE 灯、示波器与三色告警条</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#real-time-monitoring</code>
+      <code class="pg-id">#real-time-monitoring</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -26990,7 +26993,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">面包屑路径导航配树状缩进连线，父级汇总卡直观下钻展开子级明细项</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#drill-down-analytics</code>
+      <code class="pg-id">#drill-down-analytics</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27035,7 +27038,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">双色双条环比刻度配增幅胶囊，双列网格并排对标</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#comparative-analytics</code>
+      <code class="pg-id">#comparative-analytics</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27080,7 +27083,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">7×3 绿琥珀热力矩阵配染色强度行，冷暖一眼辨识</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#heat-map-dashboard</code>
+      <code class="pg-id">#heat-map-dashboard</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27125,7 +27128,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">靛紫 AI 主题配虚线预测曲线与半透明置信扇区</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#predictive-analytics</code>
+      <code class="pg-id">#predictive-analytics</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27170,7 +27173,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">阶梯缩进转化漏斗图配紫青双色体系，列表自带递进步骤条背景直击留存流失</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#user-behavior-analytics</code>
+      <code class="pg-id">#user-behavior-analytics</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27215,7 +27218,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深森绿古金配衬线标题与等宽数字，双线账本严谨</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#financial-dashboard</code>
+      <code class="pg-id">#financial-dashboard</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27260,7 +27263,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">橙蓝四阶管线箭头条配负责人胶囊，活力 CRM 视图</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#sales-intelligence</code>
+      <code class="pg-id">#sales-intelligence</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27313,7 +27316,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯净黑白留白与细分割线，单点瑞士红强调理性排版秩序</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#minimalism-swiss</code>
+      <code class="pg-id">#minimalism-swiss</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27358,7 +27361,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">可见建筑网格线与不对称分栏，克莱因蓝超大数字海报感</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#swiss-modernism-2</code>
+      <code class="pg-id">#swiss-modernism-2</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27403,7 +27406,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">双线报头与两栏杂志排版，高对比衬线标题配大号引号摘录</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#editorial-magazine</code>
+      <code class="pg-id">#editorial-magazine</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27448,7 +27451,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">哑光纸纹与百分百纯墨单色，零阴影慢科技沉浸阅读感</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#e-ink-paper</code>
+      <code class="pg-id">#e-ink-paper</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27493,7 +27496,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">极端字号比例与纯黑白反转，巨型粗黑数字制造宣言张力</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#exaggerated-minimalism</code>
+      <code class="pg-id">#exaggerated-minimalism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27538,7 +27541,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">零阴影零渐变纯色块拼接，高饱和蓝青顶栏与实心状态标签</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#flat-design</code>
+      <code class="pg-id">#flat-design</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27583,7 +27586,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">非对称多尺寸便当盒网格，深色指标瓷砖与圆角模块精致嵌合</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#bento-box-grid</code>
+      <code class="pg-id">#bento-box-grid</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27628,7 +27631,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯白底配无边框柔灰大圆角块，苹果发布会渐变大数字风</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#bento-grids-legacy</code>
+      <code class="pg-id">#bento-grids-legacy</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27673,7 +27676,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">WCAG AAA 超高对比纯黑白，显性焦点外框与符号编码状态徽章</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#accessible-ethical</code>
+      <code class="pg-id">#accessible-ethical</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27718,7 +27721,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">色盲友好 Okabe-Ito 配色配暖米底，几何图形与大触控按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#inclusive-design</code>
+      <code class="pg-id">#inclusive-design</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -27763,7 +27766,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯黑 #000000 零灰雾省电底色，极细暗线配电光天蓝与薄荷高亮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#dark-mode-oled</code>
+      <code class="pg-id">#dark-mode-oled</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -27808,7 +27811,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">鼠尾草浅绿纸底与叶脉剪影，非对称柔和圆角配森林绿衬线</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#organic-biophilic</code>
+      <code class="pg-id">#organic-biophilic</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27853,7 +27856,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">珍珠薄荷细胞光晕与半透明细胞膜卡片，生物荧光青绿渐变</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#biomimetic-organic-2</code>
+      <code class="pg-id">#biomimetic-organic-2</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27898,7 +27901,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">原色亚麻沙底与陶土棕强调，未漂白纸卡演绎侘寂手作温度</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#nature-distilled</code>
+      <code class="pg-id">#nature-distilled</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -27951,7 +27954,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深邃暗夜大首屏、靛青聚光灯与发光主按钮聚焦核心价值</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#hero-centric</code>
+      <code class="pg-id">#hero-centric</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -27996,7 +27999,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">顶部紧迫感横幅与高亮底部转化框，全程零干扰直奔主按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#conversion-optimized</code>
+      <code class="pg-id">#conversion-optimized</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28041,7 +28044,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">2×2 彩色图标功能卡片网格与靛蓝品牌体系，支持亮暗双模式</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#feature-rich-showcase</code>
+      <code class="pg-id">#feature-rich-showcase</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -28086,7 +28089,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯白画布窄栏居中、零卡片框线与黑色胶囊按钮，极速直达核心</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#minimal-direct</code>
+      <code class="pg-id">#minimal-direct</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28131,7 +28134,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">五星客户评价卡片置顶居中、钴蓝信赖徽章与真实成员头像强化口碑</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#social-proof</code>
+      <code class="pg-id">#social-proof</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28176,7 +28179,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗色舞台内嵌 macOS 浏览器演示框、脉动热点光环与编号引导步骤</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#interactive-product-demo</code>
+      <code class="pg-id">#interactive-product-demo</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -28221,7 +28224,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深海海军蓝顶栏与盾牌核验徽章、衬线标题配合金铜合规强调色</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#trust-authority</code>
+      <code class="pg-id">#trust-authority</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28266,7 +28269,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暖杏渐变画布与左侧赤陶叙事时间轴，优雅衬线串联品牌故事节奏</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#storytelling-driven</code>
+      <code class="pg-id">#storytelling-driven</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28319,7 +28322,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">单色无框平面以对向双软阴影塑造浮凸与凹陷微雕触感</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#neumorphism</code>
+      <code class="pg-id">#neumorphism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -28364,7 +28367,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">高对比白卡配细腻多层柔影与清晰描边兼顾温和触感与易读性</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#soft-ui-evolution</code>
+      <code class="pg-id">#soft-ui-evolution</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -28409,7 +28412,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深邃炫彩光球背景上悬浮半透明磨砂玻璃面板与细白高光描边</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#glassmorphism</code>
+      <code class="pg-id">#glassmorphism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -28454,7 +28457,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">流体折射光斑搭配大圆角高镜面光学玻璃与悬浮胶囊导航条</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#liquid-glass</code>
+      <code class="pg-id">#liquid-glass</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -28499,7 +28502,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗室环境光中悬浮中性银灰磨砂窗体顶部药丸导航与底部拖条</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#spatial-ui-visionos</code>
+      <code class="pg-id">#spatial-ui-visionos</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -28544,7 +28547,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">粉彩马卡龙厚圆角膨化卡片与双层内外柔影营造玩具般软弹质感</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#claymorphism</code>
+      <code class="pg-id">#claymorphism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28589,7 +28592,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">高光果冻渐变按钮配弧形镜面高光与液态镀铬银质胶囊部件</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#tactile-deformable</code>
+      <code class="pg-id">#tactile-deformable</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28634,7 +28637,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">拉丝金属顶栏、亚麻纸纹背景、缝线皮革便签与晶莹斜面蓝钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#skeuomorphism</code>
+      <code class="pg-id">#skeuomorphism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28679,7 +28682,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">多层级错位叠压的建筑式平面以逐级加深的环境投影拉开 Z 轴空间</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#dimensional-layering</code>
+      <code class="pg-id">#dimensional-layering</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -28724,7 +28727,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗调影棚布光下的金属光球、阳极氧化深铝倒角卡片与熔金立体按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#hyperrealism-3d</code>
+      <code class="pg-id">#hyperrealism-3d</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -28769,7 +28772,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯白无影棚与透视轨道配 360° 视标及极简黑白配置 HUD</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#product-preview-3d</code>
+      <code class="pg-id">#product-preview-3d</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28814,7 +28817,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">午夜深空流淌翡翠、青蓝与电光紫极光帷幕搭配深透玻璃荧光卡片</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#aurora-ui</code>
+      <code class="pg-id">#aurora-ui</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -28859,7 +28862,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暖桃、玫瑰粉、晴空蓝与薄荷绿多点柔融网格叠加白瓷玻璃与虹彩描边</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#gradient-mesh</code>
+      <code class="pg-id">#gradient-mesh</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28912,7 +28915,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">裸露黑框、默认衬线与等宽字撞击，复古纯蓝下划线反设计</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#brutalism</code>
+      <code class="pg-id">#brutalism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -28957,7 +28960,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暖奶油底、粗黑描边与硬偏移投影，糖果高饱和色块撞色</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#neubrutalism</code>
+      <code class="pg-id">#neubrutalism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29002,7 +29005,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">无黑边高饱和钴蓝珊瑚金黄拼块，大胆几何标题海报构图</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#vibrant-block</code>
+      <code class="pg-id">#vibrant-block</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29047,7 +29050,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">八十年代波点折线几何碎花底纹，撞色偏移阴影后现代俏皮风</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#memphis-design</code>
+      <code class="pg-id">#memphis-design</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29092,7 +29095,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">银粉蓝虹彩渐变配液态镀铬高光胶囊，泡泡糖粉凝胶按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#y2k-aesthetic</code>
+      <code class="pg-id">#y2k-aesthetic</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29137,7 +29140,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深紫落日粉橙渐变配青色透视网格，霓虹发光复古窗口美学</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#vaporwave</code>
+      <code class="pg-id">#vaporwave</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29182,7 +29185,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">炭黑琥珀荧光 CRT 扫描线终端，复古航天模块控制面板</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#retro-futurism</code>
+      <code class="pg-id">#retro-futurism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29227,7 +29230,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗夜黑撞电光赛博黄与斜切倒角，霓虹红青发光警戒条纹</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#cyberpunk-ui</code>
+      <code class="pg-id">#cyberpunk-ui</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29272,7 +29275,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深海雷达网格与四角 L 形瞄准框，青色发光环形遥测仪表</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#hud-scifi-fui</code>
+      <code class="pg-id">#hud-scifi-fui</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29317,7 +29320,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深靛 RPG 双重白边像素对话窗，分段绿血条与复古光标按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#pixel-art</code>
+      <code class="pg-id">#pixel-art</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29362,7 +29365,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暗黑 VHS 扫描线配青红双色偏移，光学色差边缘故障张力</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#chromatic-aberration</code>
+      <code class="pg-id">#chromatic-aberration</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29407,7 +29410,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">左侧 35mm 胶片齿孔与漏光暖晕，棕褐印章与宝丽来相纸质感</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#vintage-analog</code>
+      <code class="pg-id">#vintage-analog</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29452,7 +29455,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">酸绿粉蓝棋盘拼贴配旋转贴纸卡，多字体混搭高能互联网志</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#gen-z-maximalism</code>
+      <code class="pg-id">#gen-z-maximalism</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29497,7 +29500,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">新闻纸方格草稿本配荧光笔划痕，不规则手绘线框与美纹胶带</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#anti-polish-raw</code>
+      <code class="pg-id">#anti-polish-raw</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29542,7 +29545,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯黑海报底配超紧巨型电光橙字，动态跑马灯色带以字为王</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#kinetic-typography</code>
+      <code class="pg-id">#kinetic-typography</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29587,7 +29590,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暮色群山多层景深与落日金光，右侧发光滚动章节进度轨</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#parallax-storytelling</code>
+      <code class="pg-id">#parallax-storytelling</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29632,7 +29635,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">明暗双色紫粉渐变流体动效，错落春弹卡片与轻盈悬浮指标</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#motion-driven</code>
+      <code class="pg-id">#motion-driven</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -29677,7 +29680,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">明暗双色触感控件集合，行内拨动开关、焦点光环与按压立体键</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#micro-interactions</code>
+      <code class="pg-id">#micro-interactions</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -29722,7 +29725,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深邃展厅暗黑底配酸绿聚光灯，悬停高亮行与磁性环形准星光标</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#interactive-cursor</code>
+      <code class="pg-id">#interactive-cursor</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29767,7 +29770,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">明暗双色低干扰智能工作台，流式光标气泡与虹彩提示词输入栏</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#ai-native-ui</code>
+      <code class="pg-id">#ai-native-ui</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -29812,7 +29815,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">明暗双色去边框零装饰画布，柔光呼吸氛围晕与纯文字幽灵控件</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#zero-interface</code>
+      <code class="pg-id">#zero-interface</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -29857,7 +29860,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">深空暗底配虹彩发光声纹光球，青紫粉音频波柱与麦克风监听栏</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#voice-first-multimodal</code>
+      <code class="pg-id">#voice-first-multimodal</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -29910,7 +29913,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯白屏配零圆角黑线、衬线标题与等宽数字的口袋编辑风</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#minimalist-monochrome</code>
+      <code class="pg-id">#minimalist-monochrome</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -29955,7 +29958,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暖米底配红黄蓝三原色几何色块与 2px 粗框硬阴影构图</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#bauhaus</code>
+      <code class="pg-id">#bauhaus</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30000,7 +30003,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">纯黑 OLED 屏配荧光矩阵绿、❯ 提示符与等宽括号标签</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#terminal-cli-mobile</code>
+      <code class="pg-id">#terminal-cli-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -30045,7 +30048,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">靛蓝紫渐变指标卡配 12px 圆角洁净卡片与双主题适配</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#enterprise-saas-mobile</code>
+      <code class="pg-id">#enterprise-saas-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -30090,7 +30093,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">丝绒深黑屏叠加顶部靛紫影院光晕与暗色磨砂玻璃层级</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#modern-dark-cinema</code>
+      <code class="pg-id">#modern-dark-cinema</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -30135,7 +30138,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">粗衬线标题配等宽数字、玻璃描边 KPI 与电光蓝胶囊按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#saas-high-tech-boutique</code>
+      <code class="pg-id">#saas-high-tech-boutique</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30180,7 +30183,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">黑底荧光酸黄高反差、粗黑边框与斜切街头杂志跑马灯感</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#kinetic-brutalism-mobile</code>
+      <code class="pg-id">#kinetic-brutalism-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30225,7 +30228,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">零阴影零渐变纯平 2D 撞色块与大触控热区扁平矩形按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#flat-touch-first</code>
+      <code class="pg-id">#flat-touch-first</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30270,7 +30273,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">动态浆果蜜桃薄荷色板配不对称圆角容器与弹簧胶囊按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#material-3-expressive</code>
+      <code class="pg-id">#material-3-expressive</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -30315,7 +30318,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暖奶黄屏配炽红明黄紫丁香波普贴纸、2.5px 粗黑框硬投影</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#neo-brutalism-mobile</code>
+      <code class="pg-id">#neo-brutalism-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30360,7 +30363,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">暖纸白底巨幅黑体衬线标题、超大朱红数据与经典下划线按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#bold-typography-poster</code>
+      <code class="pg-id">#bold-typography-poster</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30405,7 +30408,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">红木皮框裹羊皮纸屏、仿古黄铜双细线、拱顶徽章与绯红火漆</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#academia-scholarly</code>
+      <code class="pg-id">#academia-scholarly</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30450,7 +30453,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">45° 切角战术 HUD 框、霓虹青与酸品红辉光配 CRT 扫描线</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#cyberpunk-mobile-hud</code>
+      <code class="pg-id">#cyberpunk-mobile-hud</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -30495,7 +30498,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">黑曜石屏透出比特币金径向光晕、金边玻璃卡与金属金按钮</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#bitcoin-defi-mobile</code>
+      <code class="pg-id">#bitcoin-defi-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dark">仅深色（原生）</span>
     </div>
   </div>
@@ -30540,7 +30543,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">棉花糖马卡龙软硅胶胖圆角块、双层内高光与圆润糖果字体</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#claymorphism-mobile</code>
+      <code class="pg-id">#claymorphism-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30585,7 +30588,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">点阵横线米黄手账纸、手绘抖动墨线框与胶带贴合便利贴引用</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#sketch-hand-drawn</code>
+      <code class="pg-id">#sketch-hand-drawn</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-light">仅浅色（原生）</span>
     </div>
   </div>
@@ -30630,7 +30633,7 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
       <p class="pg-feat">单色冷陶瓷无缝机身、凸起外双影卡片与凹陷内双影输入框</p>
     </div>
     <div class="pg-th-meta">
-      <code class="pg-id">#neumorphism-mobile</code>
+      <code class="pg-id">#neumorphism-mobile</code><button class="pg-cp" type="button">复制提示词</button>
       <span class="pg-mode pg-mode-dual">支持亮 / 暗切换</span>
     </div>
   </div>
@@ -30681,14 +30684,16 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
     <div class="pg-ovhd">
       <div class="pg-ovhd-info"><b id="pg-ovt"></b><span id="pg-ove"></span><code id="pg-ovid"></code></div>
       <div class="pg-ovhd-acts">
-        <button class="pg-ovcopy" id="pg-ovcopy" type="button">复制 ID</button>
+        <button class="pg-ovcopy" id="pg-ovcopy" type="button">复制提示词</button>
         <button class="pg-ovx" id="pg-ovx" type="button">关闭（Esc）</button>
       </div>
     </div>
+    <pre class="pg-ovprompt" id="pg-ovprompt"></pre>
     <div class="pg-stage" id="pg-stage"></div>
   </div>
 </div>
 
+<script type="application/json" id="pg-prompts">{"linear": "Design a Linear-style high-density workspace interface featuring a 112px cool-zinc sidebar (#f4f4f6 light / #08090a dark) framing an inset 8px-rounded canvas (#fdfdfd / #0f1011) with crisp 1px borders. Use Inter for compact titles, monospace tabular metadata, tiny circular status indicators (filled ring, half-pie, dashed), and Linear indigo (#5e6ad2) primary controls with subtle 1px top inner highlights.", "vercel-geist": "Build a Vercel Geist monochrome interface built on pure black-and-white contrast (#fafafa/#ffffff light, #000000/#0a0a0a dark) separated by razor-sharp 1px hairlines (#eaeaea / #222222). Include a slash breadcrumb header with a 2px bottom active tab bar, crisp 6px-radius cards, prominent tabular monospace KPIs with tiny status dots, and high-contrast solid black/white 6px buttons.", "notion": "Create a Notion-style document-first workspace on a clean borderless canvas (#ffffff light / #191919 dark) with generous horizontal margins and an ultra-quiet breadcrumb bar. Pair warm charcoal typography (#37352f) with subtle hairline dividers, checkbox rows, pastel property pills (sage, sky, amber), a warm-grey callout block (#f1f1ef / #252525), and restrained #2383e2 primary actions.", "stripe-dashboard": "Design a Stripe Dashboard light-mode interface on a signature #f6f9fc slate-ice canvas with crisp 8px white cards elevated by Stripe's layered subtle shadow (0 2px 5px rgba(50,50,93,0.08)). Use deep navy ink (#0a2540), Blurple (#635bff) primary buttons and accents, tabular KPI metrics paired with a smooth inline SVG purple area sparkline, and clean soft-tinted status badges.", "github-primer": "Craft a GitHub Primer interface with a #f6f8fa (#161b22 dark) repository header featuring a 2px coral-orange (#fd8c73) bottom active tab indicator. Organize items inside a 6px-radius bordered Primer Box with a muted header strip, circular state dots, rounded-full bordered status pills (purple, green, amber), Markdown-style left-bordered callouts, and Primer green (#1f883d / #238636 dark) primary CTAs.", "shadcn-ui": "Build a shadcn/ui interface using the crisp Tailwind Zinc scale (#fafafa/#ffffff light, #09090b dark) where outer padding frames a single clean 12px-rounded card with 1px #e4e4e7 (#27272a dark) borders. Feature a muted pill TabsList, tight Inter headings, #71717a secondary labels, subtle shadow-xs outline inputs/buttons, and solid #18181b (#fafafa dark) 6px primary buttons.", "raycast": "Design a Raycast dark-only floating macOS command palette centered over a subtle radial crimson-and-plum atmospheric backdrop. Use a frosted 12px-radius #18181b window with a 1px rgba(255,255,255,0.12) rim, Raycast red (#ff6363) accent marks, a softly highlighted active command row, and a translucent bottom action bar displaying monospace ⌘K and ↵ keycap badges.", "ant-design": "Create an Ant Design enterprise console featuring a #001529 dark navy top header with #1677ff Ant blue active tabs over a #f5f5f5 (#000000 dark) canvas and 8px white (#141414 dark) cards. Include a structured table-header list with classic bordered Ant status tags (green #f6ffed/#b7eb8f, blue #e6f4ff/#91caff, gold #fffbe6/#ffe58f), blue-focused 6px inputs, and #1677ff primary buttons.", "arco-design": "Design a ByteDance Arco Design workspace with a crisp white (#232324 dark) top bar, #165dff vibrant cobalt active pill tabs, and 4px-radius cards over a #f2f3f5 (#17171a dark) canvas. Highlight Arco's hallmark borderless filled-surface inputs and secondary buttons (#f2f3f5 / #2e2e30), borderless pastel-tinted pill tags, and clean 2px-radius cobalt primary buttons.", "ibm-carbon": "Build a strict IBM Carbon interface with 0px sharp corners on every card, input, tag, and button, set in IBM Plex Sans and IBM Plex Mono. Anchor the layout with a 40px #161616 Carbon UI Shell header, #f4f4f4 (#161616 dark) background with layered white/#262626 tiles, architectural 1px grid borders, bottom-border-only text inputs, and sharp #0f62fe Carbon blue primary actions.", "apple-hig": "Craft an Apple HIG (iOS/iPadOS) grouped interface on a #f2f2f7 (#000000 dark) canvas with a translucent top bar containing a native segmented control. Pair bold tight-tracked SF-style large titles with a 12px-radius white (#1c1c1e dark) inset grouped list featuring left-inset hairline dividers, soft system-color status pills, filled 10px inputs, and #007aff (#0a84ff dark) pill CTA buttons.", "apple-native-experience": "Design a native macOS SwiftUI NavigationSplitView desktop window using a 118px translucent sidebar grid layout with authentic red/yellow/green window traffic lights and a vibrant #007aff full-width sidebar selection pill. Pair the right detail pane with a unified toolbar header, subtle alternating-row inset lists, bordered inspector notes, and crisp 5px-radius AppKit beveled buttons with subtle top inner highlights.", "material-3": "Create a Google Material Design 3 (Material You) interface driven by warm lavender tonal elevation surfaces (#fef7ff, #f3edf7, #eaddff light; #141218, #211f26, #4f378b dark) with zero heavy borders. Use generous 16px–20px rounded tonal containers, a pill navigation indicator, a prominent #6750a4 (#d0bcff dark) primary container KPI chip, an M3 outlined text field, and full 999px stadium-pill filled and tonal buttons.", "fluent-2": "Build a Microsoft Fluent 2 interface over a calm Mica backdrop (#f3f3f3 light / #202020 dark with subtle blue-lavender radial atmospheric tints) and elevated 8px cards with soft ambient shadows and 1px hairline strokes. Feature a centered bottom brand-blue (#0f6cbd / #479ef5 dark) tab indicator, soft 4px semantic badges, a brand-tinted message bar, and Fluent's signature 2px bottom-accented text input.", "shopify-polaris": "Design a Shopify Polaris light-only merchant admin interface anchored by a #1a1a1a black top bar over a #f1f1f1 merchant canvas with 12px white cards (#e3e3e3 1px border and subtle bottom edge shadow). Include Polaris pastel pill status badges with inner dots (#cdfee1 green, #d5ebff info, #ffeb78 attention), an info banner, crisp 8px inputs, and Shopify's signature tactile 3D-beveled #303030 primary button.", "adobe-spectrum": "Craft a utilitarian Adobe Spectrum v1 creative-tool interface on a neutral cool-grey canvas (#f5f5f5 light / #1e1e1e dark) with crisp 4px-radius bordered panels, high-contrast typography, and an Adobe-red geometric mark. Use solid saturated 4px semantic status badges (green #12805c, blue #0265dc, orange #cb6f10), 4px inputs, and pill-shaped 999px controls pairing a #0265dc (#378ef0 dark) CTA with a bold 2px-outlined secondary pill.", "adobe-spectrum-2": "Design an expressive Adobe Spectrum 2 interface using friendly geometric sans typography over a warm-neutral canvas (#f8f8f8 light / #181818 dark) with generously rounded 16px floating cards and soft diffused shadows. Accent the experience with vibrant cobalt-indigo (#3b63fb / #5c7eff dark), soft lavender-tinted KPI and callout surfaces, vibrant pastel rounded-full status chips, 10px inputs, and generously padded 999px pill buttons.", "data-dense-dashboard": "Design a Data-Dense Dashboard interface inspired by Bloomberg and Grafana with maximum information visibility. Use a compact 32px dark-slate utility top bar, crisp 1px grid cell borders, 2px sharp radii, zebra-striped tabular rows, IBM Plex Sans paired with tabular monospace numbers, and embedded mini multi-bar histograms on light slate (#e9eef4/#ffffff) or deep charcoal (#080c13/#0f1623) surfaces.", "executive-dashboard": "Create an Executive Dashboard designed for C-suite boardroom clarity with generous whitespace and minimal visual noise. Use a calm slate-ivory (#f8fafc) or deep navy (#0b1120) canvas, elevated white/navy summary cards with subtle borders and soft shadows, Plus Jakarta Sans geometry, a commanding 44px focal KPI paired with a clean emerald upward Bezier trend curve, and muted slate-navy primary actions.", "real-time-monitoring": "Build a dark-only Real-Time Monitoring NOC cockpit on a deep obsidian telemetry grid (#070b12) with dark slate panels (#0c1422) and crisp 1px borders (#1d2e47). Include a pulsing emerald LIVE status LED badge, a glowing emerald-cyan oscilloscope waveform chart, tabular JetBrains Mono timestamps, and 3px left status-accent bars in emerald, cyan, and amber for high-contrast stream scanning.", "drill-down-analytics": "Design a Drill-Down Analytics explorer that makes hierarchical summary-to-detail relationships unmistakable. Style the header navigation as a chevron-connected breadcrumb trail, highlight the parent summary card with a left cobalt accent bar and disclosure caret, and indent child items beneath it with a 2px vertical tree line and horizontal branch ticks on crisp white (#ffffff) or deep navy (#121b2e) surfaces.", "comparative-analytics": "Create a Comparative Analysis Dashboard built for A/B and period-over-period benchmarking. Pair vivid cobalt blue (#2563eb) for current metrics against cool slate (#64748b) for baseline values, render a dual-bar comparison meter with a green delta pill (+12%) in the split header, and organize items in a balanced two-column card grid with top accent strips and inline delta readouts.", "heat-map-dashboard": "Design a Heat Map Dashboard centered on color-coded intensity encoding. Feature a crisp 7x3 rounded thermal matrix grid cycling emerald (#059669), teal (#14b8a6), amber (#f59e0b), and cool slate cells, pair it with intensity-tinted list rows accented by 5px thermal left bars, and include a continuous horizontal gradient legend strip using IBM Plex and tabular monospace metrics.", "predictive-analytics": "Build a Predictive Analytics dashboard with an analytical indigo-violet aesthetic (#f5f7ff light / #0c0f1d dark). Showcase an inline forecast chart where a solid indigo actual line crosses a vertical now-marker into a dashed violet prediction curve wrapped in a translucent shaded confidence-interval fan, accented with subtle sparkle AI labels, clean 10px rounded cards, and an indigo-to-violet gradient primary CTA.", "user-behavior-analytics": "Create a User Behavior Analytics dashboard in the spirit of Mixpanel and Amplitude. Combine crisp white (#ffffff) or deep slate (#0d111a) surfaces with vibrant product purple (#7c3aed) and teal (#14b8a6), render a 3-stage stepped horizontal conversion funnel (100% -> 86% -> 64%) in the KPI header, and give journey rows subtle progressive horizontal fill bars with pill status badges.", "financial-dashboard": "Design a Financial Dashboard with institutional Wall Street ledger precision. Pair warm alabaster (#fafaf8) or deep pine (#0b1210) surfaces with forest emerald (#065f46) and muted antique gold (#b45309) accents, combine serif headings with tabular monospace accounting figures, add a crisp double-line accounting rule beneath the header, and format rows as clean pinstriped ledger entries with sharp 2px radii.", "sales-intelligence": "Build a modern Sales Intelligence CRM revenue deck inspired by Salesforce and HubSpot. Use energetic coral-orange (#ea580c) and royal blue (#1d4ed8) accents on crisp light slate-blue (#f5f7fc) or deep navy (#0b101c) surfaces, display a 4-stage interlocking chevron pipeline progress bar in the KPI header, and style deal rows like a dynamic leaderboard with vertical stage indicators and rounded owner pills.", "minimalism-swiss": "Design a timeless Minimalism & Swiss Style interface with a crisp #ffffff (dark: #0f0f0f) canvas, Helvetica-inspired grotesque typography, generous negative space, razor-thin 1px full-bleed horizontal rules, 0–2px corners, and a single disciplined Swiss crimson (#e11d48) accent dot and active underline.", "swiss-modernism-2": "Build a Swiss Modernism 2.0 poster-meets-web layout on warm archival off-white (#f5f4ef) with visible faint 12-column architectural grid lines, a bold black top rule, 2px black structural dividers, asymmetric two-column header featuring oversized 50px International Klein Blue (#002fa7) grotesque numerals, vivid Swiss red (#ff2400) accents, and zero-radius modular cells.", "editorial-magazine": "Create an Editorial Grid / Magazine spread on warm ivory paper (#faf7f2) featuring a classic double-hairline masthead, high-contrast Playfair/Noto Serif display typography, deep burgundy (#7c2d12) editorial accents, dotted agenda dividers, and an asymmetric two-column body pairing the list with a dedicated pull-quote column crowned by an oversized italic opening quote.", "e-ink-paper": "Craft an E-Ink / Paper interface on a warm matte #f1efe8 paper surface with subtle fine-grain SVG noise, strictly 100% monochrome ink tones (#1c1b18 and #5a5852 with zero saturated colors), zero box shadows, crisp 1px solid and dashed ink rules, classic editorial serif typography, and calm slow-tech reading stillness.", "exaggerated-minimalism": "Design an Exaggerated Minimalism statement UI with stark pure #ffffff/#000000 inversion (and dark mode inverse), extreme typographic scale contrast between tiny tracked-out 10px navigation and monumental 56px black-weight numerals with tight -0.05em tracking, bold 2px structural borders, generous negative space, and chunky solid pill CTAs.", "flat-design": "Build a classic 2D Flat Design interface with zero shadows and zero gradients, bold color-blocked surfaces including a solid vivid sky-blue (#2563eb) header bar with white text, a flat teal (#0d9488) KPI tile, crisp white flat rows, solid-filled emerald/amber/coral rectangular status badges, 4px corners, and clean geometric sans-serif typography.", "bento-box-grid": "Create a modern Bento Box Grid layout on a soft #f2f2f5 (dark: #09090b) backdrop using an asymmetric CSS Grid (1.42fr 1fr) of distinct 14px-rounded modular tiles with subtle 1px borders, pairing a clean title tile, a bold charcoal/indigo accent KPI tile, a structured list card, a softly tinted quote tile, and a full-width rounded action bar.", "bento-grids-legacy": "Design a 2022–2023 Apple Keynote Bento Grids (Legacy) layout on a pure #ffffff canvas with borderless soft light-grey (#f5f5f7) 18px-rounded symmetrical tiles, large Apple blue-to-purple gradient-text KPI numbers (#0071e3 to #9b51e0), a clean 2x2 modular card grid for tasks, pastel pill badges, and airy consumer-grade pill CTAs.", "accessible-ethical": "Build a WCAG AAA Accessible & Ethical interface using pure #ffffff/#000000 (>10:1 contrast, with pure dark inversion), larger 13–14px readable body typography, unmistakable 2px high-visibility focus rings (#005fcc light / #ffd43b dark), underlined active navigation, and high-contrast bordered status badges paired with explicit ✓/●/▲ symbols so color is never the sole cue.", "inclusive-design": "Design an Inclusive Design UI with a low-glare warm cream (#fbfaf6, dark: #13161b) surface, generous letter-spacing and line-height for dyslexia comfort, a color-blind-safe Okabe-Ito palette (#0072b2 blue, #009e73 bluish-green, #e69f00 orange—zero red/green ambiguity), distinct circle/diamond/square geometric markers beside status labels, and chunky 36px touch-friendly buttons.", "dark-mode-oled": "Create a true pitch-black Dark Mode (OLED) interface on a pure #000000 power-saving canvas with zero grey wash, razor-thin 1px #1f2937 hairline borders around subtle #07090e containers, crisp pure white (#ffffff) primary text, and luminous electric sky (#38bdf8) and mint (#34d399) accents that pop cleanly against pure OLED black.", "organic-biophilic": "Craft an Organic Biophilic wellness interface on a soft sage-cream (#f3f7f2) canvas with a delicate botanical leaf SVG silhouette in the background, asymmetric organic rounded corners (18px 26px 20px 24px), deep forest green (#1b4332) serif headlines paired with clean sans-serif body text, and eucalyptus (#d8f3dc) pill accents.", "biomimetic-organic-2": "Design a Biomimetic / Organic 2.0 generative cellular UI on a luminous pearl-mint (#eef8f6) canvas layered with soft translucent bubble radial orbs and fine cellular SVG geometry, translucent membrane cards (rgba(255,255,255,0.78), 22px radius, crisp inner specular highlight), and bioluminescent teal (#0891b2) to algae-lime (#65a30d) gradients.", "nature-distilled": "Build a Nature Distilled Wabi-Sabi / Aesop-inspired interface on a raw linen-sand (#efe7db) textured canvas with unbleached warm paper (#f8f3ec) surfaces, delicate 1px #d9cbb8 borders, espresso timber (#2c211b) editorial serif typography, warm clay terracotta (#9a4e32) accents, and restrained 4–5px craft corners.", "hero-centric": "Design a Hero-Centric dark SaaS landing page on an obsidian-navy (#070a14) canvas illuminated by a top radial indigo-to-cyan spotlight glow and subtle dot grid. Pair a translucent glassmorphism navbar with an oversized gradient display headline, a glowing centerpiece metric card, and a luminous indigo-to-cyan gradient primary CTA button.", "conversion-optimized": "Design a Conversion-Optimized light landing page on a crisp #ffffff canvas with a warm amber top urgency banner, uncluttered emerald checkmark benefit rows, and a prominent highlighted bottom conversion box featuring a tinted amber-emerald border, a bold high-contrast orange (#ea580c) primary CTA, and a subtle trust-assurance checkmark footer.", "feature-rich-showcase": "Design a Feature-Rich Showcase SaaS landing page supporting light (#f8fafc canvas, #ffffff cards) and dark (#0f172a canvas, #1e293b cards) modes with a royal indigo (#4f46e5) brand palette. Organize core capabilities into a crisp 2x2 grid of elevated benefit cards topped with color-coded geometric icon badges, paired with a structured top metric callout and product-showcase polish.", "minimal-direct": "Design a Minimal & Direct landing page on a pure #ffffff canvas constrained to a generous centered single column (max-width 440px) with zero background cards, gradients, or heavy borders. Rely on crisp #111 typography, hairline #f0f0f0 dividers, subtle status dots, and a single solid black pill primary CTA for effortless reading speed.", "social-proof": "Design a Social Proof-Focused landing page on a warm #fcfcfd canvas with trustworthy cobalt (#2563eb) accents and a header rating badge. Visually elevate the customer testimonial card to the top centerpiece with golden ★★★★★ stars, verified attribution, and a soft blue-lavender shadow, followed by success metrics and avatar-badged contributor rows.", "interactive-product-demo": "Design an Interactive Product Demo landing page on a dark #0b0e17 stage framing the product inside a sleek macOS browser window mockup with traffic-light dots and a monospace URL bar. Highlight the key metric with an animated purple-blue pulsing hotspot ring, number walkthrough rows 01–04 via monospace step badges, and accent the active step in luminous violet-blue.", "trust-authority": "Design a Trust & Authority enterprise landing page featuring an authoritative deep navy (#0c2340) header bar accented by a gold-bronze (#b45309) rule and a verified emerald shield badge. Pair formal serif headlines with crisp sans-serif copy on a cool #f8fafc surface, sharp 4px-radius ledger cards, emerald (#047857) verified tags, and a structured navy primary CTA.", "storytelling-driven": "Design a Storytelling-Driven editorial landing page set on a warm cream-to-peach gradient (#fdf8f3 to #f5ebe0) with expressive serif headlines and burnt-sienna (#c2410c) emotional accents. Run a vertical 2px burnt-sienna narrative timeline rail with circular chapter nodes along the left of the list, paired with an italic pull-quote and warm pill-shaped CTAs.", "neumorphism": "Design a classic Neumorphism (Soft UI) interface on a uniform monochromatic surface (#e6ebf1 light / #262a33 dark) with zero hard borders. Sculpt all depth exclusively through dual opposing soft shadows (6px 6px 12px dark shadow, -6px -6px 12px light highlight) for extruded cards, buttons, and KPIs, paired with deeply debossed inset shadows for inputs, tracks, and callouts.", "soft-ui-evolution": "Build a Soft UI Evolution interface balancing gentle tactile warmth with crisp WCAG-ready contrast. Use a subtle cool-off-white canvas (#f4f6fa light / #141821 dark), elevated pure-white cards (#ffffff / #1d2331) with fine 1px highlight borders and clean multi-stop ambient shadows (avoid muddy grey neumorphic blobs), dark slate ink (#0f172a), and a vibrant royal blue (#2563eb) primary CTA.", "glassmorphism": "Create a vibrant dark-mode Glassmorphism UI over a deep indigo-midnight backdrop (#130b36) illuminated by large glowing magenta (#ec4899), violet (#6366f1), and cyan (#06b6d4) radial orbs. Float translucent frosted panels using rgba(255,255,255,0.14), backdrop-filter blur(16px) saturate(140%), 1px rgba(255,255,255,0.28) borders, bright top inset sheen, and crisp pure-white typography.", "liquid-glass": "Design an Apple-inspired Liquid Glass optical interface over a lush deep ocean-emerald-cobalt caustic backdrop (#041824 with flowing teal, aqua, and sapphire light bands). Render detached pill navigation and footer capsules plus 22px rounded optical cards using high-clarity glass gradients, backdrop-filter blur(22px) saturate(190%), and crisp chromatic rim highlights (white top specular inset + aqua bottom refraction).", "spatial-ui-visionos": "Design an Apple VisionOS Spatial UI floating in a calm dim-room atmospheric gradient backdrop. Separate a centered compact top pill navigation ornament above a rounded 26px floating glass window in neutral frosted silver-grey (rgba(130,132,140,0.32), blur 30px, 1px specular white rim), pill-shaped gaze-ready buttons, and a subtle centered floating grabber bar beneath the window.", "claymorphism": "Build a playful light-mode Claymorphism interface on a soft lavender-sky backdrop (#ece8ff) using friendly rounded typography (Fredoka). Craft chunky 18-22px inflated pastel clay cards in creamy white, mint (#d8f8e8), peach (#ffe4d6), lilac (#e6ddff), and butter yellow with iconic double-depth puffy shadows (bright top-left inner white highlight, colored bottom-right inner shade, and soft ambient drop shadow).", "tactile-deformable": "Create a Tactile Digital / Deformable UI on a bright silver-white studio backdrop (#eaf0f6). Combine brushed liquid-chrome metallic silver navigation and secondary buttons, plump glossy silicone-capsule KPI badges, and a hyper-glossy strawberry-pink jelly primary button (#ff7eb3 to #ff3d7f) complete with a curved top white specular reflection strip and soft rosy bounce glow.", "skeuomorphism": "Design a rich classic Skeuomorphism interface inspired by golden-era macOS Aqua and iOS 6 physical craftsmanship. Pair a horizontally brushed metallic silver top bar and recessed segmented tabs with a warm woven linen parchment background (#ebe5d8), ruled cream paper list card, recessed dark-glass mechanical KPI display, stitched-border tan leather callout, inset paper text input, and a bevelled glossy Aqua blue primary button.", "dimensional-layering": "Craft a Dimensional Layering interface showcasing unmistakable architectural Z-axis depth in both light (#e2e8f2 base) and dark (#090d16 base, progressively lighter elevated planes) modes. Stack five distinct elevation tiers—dot-grid canvas, grounded nav, mid-level list sheet, overlapping high-elevation KPI card with deep ambient shadow (0 18px 34px -8px), offset callout, and floating top-tier action dock.", "hyperrealism-3d": "Build a dark-studio 3D & Hyperrealism interface set on a volumetric charcoal stage (#0b0d12) accented with a realistic key-lit and rim-lit metallic 3D sphere. Sculpt matte anodized dark aluminum cards (#222733 to #0f1118) featuring crisp top-left machined specular bevels, heavy directional floor shadows, metallic gold gradient KPI typography, and a burnished 3D amber-gold bevelled CTA.", "product-preview-3d": "Design a bright 3D Product Preview configurator studio UI on a seamless architectural cyclorama backdrop (radial white #ffffff to cool studio grey #dde3ed) with a subtle perspective floor orbit ellipse. Overlay minimal translucent white HUD inspection cards, technical monospace telemetry, an inline 360-degree orbit reticle graphic inside the KPI widget, and crisp monochrome #111318 pill configurator controls.", "aurora-ui": "Create a dark-mode Aurora UI set against a deep midnight arctic sky (#060919) washed with flowing organic emerald (#10b981), cyan (#06b6d4), and luminous violet (#8b5cf6) northern-lights curtains. Pair sleek dark translucent cards (rgba(10,16,34,0.62), subtle teal-tinted borders) with a glowing aurora-gradient KPI figure and matching iridescent primary CTA.", "gradient-mesh": "Design a bright light-mode Gradient Mesh UI with a sunlit multi-point prismatic mesh canvas smoothly blending warm peach (#ffd1b3), electric rose (#f9a8d4), sky blue (#93c5fd), fresh mint (#a7f3d0), and soft butter yellow. Top it with clean translucent white ceramic cards (rgba(255,255,255,0.78), blur 16px), crisp charcoal ink (#18181b), prismatic gradient borders on key highlights, and a vibrant indigo-to-rose-to-orange CTA.", "brutalism": "Design a raw 1990s Web Brutalism interface with stark #e5e5e5 and #ffffff surfaces, jarring #ffff00 and #ff0000 blocks, and classic underlined #0000ee links. Use zero border-radius, harsh 2px solid #000000 grid boxes, raw Times serif paired with monospace metadata, and unpolished beveled browser controls with zero smooth polish.", "neubrutalism": "Build a modern Neubrutalism web interface on a warm cream #fffbeb canvas with crisp 2.5px solid #000000 outlines and hard 4px 4px 0 #000000 offset shadows. Use vivid flat color-blocked modules (#fde047 yellow KPI card, #f472b6 pink CTA, #4ade80 mint and #38bdf8 cyan tags), bold Space Grotesk black typography, subtle 6px corners, and a slightly tilted quote sticker.", "vibrant-block": "Create a high-energy Vibrant Block-based poster UI composed of interlocking saturated rectangular modules without harsh black outlines. Combine a cobalt #2563eb top bar, midnight #0f172a headline card, electric coral #ff4d4f KPI block, crisp white task block, and canary #facc15 quote strip with bold geometric display typography and clean 10px radii.", "memphis-design": "Design a playful 1980s Memphis Design interface on a buttercream #fef9e7 background patterned with inline geometric squiggles, zigzags, triangles, and polka dots. Frame flat pastel-neon modules (#2ec4b6 teal, #ff6b9d pink, #ffbe0b yellow) with 2px solid #1a1a2e borders and colorful solid offset shadows using bold geometric display typography.", "y2k-aesthetic": "Craft a glossy 2000s Y2K Aesthetic UI over an iridescent lavender-silver-cyan gradient (#d8e2ff to #f5d0fe to #c7f9ff) sprinkled with subtle sparkle stars. Feature a beveled liquid-chrome metallic pill navigation bar, icy specular white glass panels, bubblegum pink #ff2a9d and cyber-blue #0066ff gel pill buttons with top highlights, and futuristic rounded typography.", "vaporwave": "Design a dark-only Vaporwave / Synthwave UI with a deep indigo-to-magenta-sunset backdrop (#14082b to #59165e) anchored by a neon cyan #00f5d4 perspective wireframe horizon grid. Style semi-transparent dark violet windows with glowing #ff5ebc pink and #00f5d4 cyan borders, neon text bloom, sunset gradient primary buttons, and retro monospace accents.", "retro-futurism": "Build a 1970s-80s NASA Cassette-Futurism CRT terminal interface on warm charcoal #14100c with subtle horizontal phosphor scanlines. Use glowing amber #ff9f1c and burnt-orange #ff5400 readouts, crisp technical monospace and sci-fi headers, modular dark bronze hardware panels with LED accents, and backlit physical console buttons.", "cyberpunk-ui": "Design a Night City Cyberpunk UI on pitch-dark #08070f with an electric cyber-yellow #fcee0a header accented by diagonal black-and-yellow hazard stripes. Apply 45-degree chamfered corners via clip-path on cards and buttons, neon crimson #ff003c and cyan #00f0ff glowing borders, and sharp sci-fi plus monospace telemetry typography.", "hud-scifi-fui": "Create a dark Aerospace HUD / Sci-Fi FUI interface on midnight radar-blue #020b14 with faint concentric radar rings and a fine cyan coordinate grid. Frame translucent telemetry panels with 1px #00e5ff wireframes and bright corner L-brackets, display KPI metrics inside a glowing cyan circular arc ring, and use crisp monospace and sci-fi type.", "pixel-art": "Design a classic 8-bit/16-bit Retro RPG Pixel Art interface with deep indigo #1a1c3c panels over a dark starry pixel backdrop #0d0e21. Use crisp zero-radius stepped double borders (#ffffff and #090a14 with #5f6caf inner bevel), golden #facc15 shadowed pixel headers, a blocky segmented green HP bar for progress, and a primary button prefixed with a ▶ pixel cursor.", "chromatic-aberration": "Create a dark Chromatic Aberration / VHS Glitch UI on near-black #0a0a0f with subtle horizontal tracking scanlines. Apply dramatic RGB-split cyan #00ffff (-2px) and magenta #ff0055 (+2px) text shadows on headlines and KPIs, offset cyan/magenta double box-shadow borders on dark cards, and stark white-on-black grotesk and monospace typography.", "vintage-analog": "Design a Vintage Analog 35mm Film UI on warm cream #f4ecd8 paper with a dark #261e19 vertical sprocket-hole film strip along the left edge and a subtle warm amber Kodak light-leak glow in the top-right corner. Pair faded sepia #3b2f26 serif headings with monospace typewriter metadata, a tilted Polaroid-style KPI card, and dashed olive #6b705c and terracotta #bc6c25 stamp tags.", "gen-z-maximalism": "Build a loud Gen Z Maximalism internet-zine interface over a vibrant checkerboard and acid-lime #d9f99d, hot-pink #f472b6, and cobalt #3b82f6 patchwork backdrop. Mix contrasting display, pixel, and italic serif fonts on crisp white legible sticker cards with thick black borders, dashed frames, subtle playful rotations, and chunky glossy pill stickers.", "anti-polish-raw": "Design an Anti-Polish Raw handcrafted sketchbook UI on newsprint #f5f1e6 with a faint graph-paper grid. Use irregular hand-drawn organic border radii, rough dashed ink dividers (#2b2623), a yellow highlighter swipe behind handwritten headings, a semi-transparent masking-tape strip holding the quote card, and raw handwriting paired with monospace annotations.", "kinetic-typography": "Create a dark Kinetic Typography poster UI on stark #0d0d0d where oversized ultra-tight display type is the sole hero. Feature a monumental electric acid-orange #ff4d00 KPI numeral with subtle horizontal kinetic motion, an animated orange-and-white ticker stripe under the header, crisp white high-contrast editorial rows, and a bold orange typographic quote band.", "parallax-storytelling": "Design a cinematic dark Parallax Storytelling UI with layered twilight mountain silhouettes (#0b1220 to #283852) and a warm golden-hour #f59e0b horizon glow. Include a sleek vertical scroll-progress indicator rail with a glowing amber thumb along the right edge, frosted translucent narrative chapter cards, luminous serif headings, and warm amber primary actions.", "motion-driven": "Build a dual-theme Motion-Driven UI (clean #f8f9fc light stage and #0c0e14 dark stage) accented by electric violet-to-fuchsia gradients (#7c3aed to #ec4899). Showcase choreographed spring energy through staggered horizontal card offsets with colored kinetic left rails, a gently floating KPI card, glowing gradient pill tabs, and smooth rounded pill controls.", "micro-interactions": "Design a dual-theme Micro-interactions tactile UI (#f6f7fb light and #12141c dark) where every control communicates crisp stateful feedback. Include authentic pill toggle switches before each list item (emerald ON, indigo active, neutral OFF), an active tab indicator bar, a focused input with a subtle indigo ring, and tactile buttons with 3px bottom press-state depth.", "interactive-cursor": "Create a dark creative-agency Interactive Cursor UI on a #0b0c10 gallery canvas illuminated by subtle lime #bef264 radial spotlights. Highlight an active magnetized row in the list, give the lime pill CTA a soft magnetic halo, and render a crisp floating circular custom cursor reticle with crosshair near the primary action alongside refined Space Grotesk typography.", "ai-native-ui": "Design a dual-theme AI-Native conversational workspace (#fafafc light and #0e0f14 dark) with minimal chrome and generous breathing room. Style the quote as a soft-tinted assistant response bubble prefixed with a ✦ spark and a blinking streaming cursor ▍, and frame the bottom pill prompt composer with a subtle iridescent indigo-violet-cyan gradient border.", "zero-interface": "Create a dual-theme Zero Interface ambient UI on an ultra-calm #fbfbfb light or #0a0b0d dark canvas with zero boxes, zero card borders, and zero heavy button fills. Center attention on a serene ultra-lightweight 40px KPI numeral over a gentle breathing radial halo, open-air borderless rows with tiny colored status dots, and whisper-quiet underline-only ghost controls.", "voice-first-multimodal": "Design a dark Voice-First Multimodal assistant UI on cosmic charcoal #090a12 with iridescent cyan-violet-pink ambient glow. Feature a glowing voice orb logo, an inline cyan-violet-pink acoustic waveform bar visualizer inside the KPI card, translucent spoken-response list cards, and a glowing microphone pill listening bar at the bottom.", "minimalist-monochrome": "Design a Minimalist Monochrome mobile UI inside a crisp phone viewport: pure #ffffff canvas over warm stone backdrop, strict 0px corner radius on all internal cards, inputs, and buttons, 1px solid #000000 hairline dividers, inverted pure-black primary CTA, and editorial serif headings paired with monospace metrics and high-contrast typographic hierarchy.", "bauhaus": "Design a Bauhaus mobile UI inspired by constructivist poster design: warm cream #f4f0e6 screen framed over charcoal #1c1c1c, bold primary color blocking (red #d62828, blue #003f88, yellow #f7b801), geometric circle/square/triangle status markers, heavy 2px solid #111111 borders with crisp 3px hard offset shadows, and bold geometric grotesk typography.", "terminal-cli-mobile": "Design a Terminal CLI Mobile UI with a field-operative OLED aesthetic: pitch-black #040a04 screen with subtle green scanlines, phosphor matrix green #22ff66 primary ink and #15803d dim borders, monospace typography everywhere, ❯ command prompt prefixes, bracketed [STATUS] ASCII tags, and a subtle blinking green block cursor.", "enterprise-saas-mobile": "Design an Enterprise SaaS Mobile UI supporting both light (#f8fafc) and dark (#0f172a) modes: feature an indigo-to-violet gradient KPI header (#4f46e5 to #7c3aed), crisp 12px rounded cards with subtle 1px borders and soft shadows, refined pill tabs, semantic status chips, and trustworthy polished B2B mobile spacing.", "modern-dark-cinema": "Design a Modern Dark Cinema mobile UI: deep velvety #07070c OLED canvas lit by a soft overhead indigo-violet ambient spotlight, layered dark frosted-glass cards (rgba(255,255,255,0.06) with 1px rgba(255,255,255,0.1) hairlines and inner top highlights), luminous cyan-to-indigo gradient highlights, and a sleek nocturnal atmosphere.", "saas-high-tech-boutique": "Design a High-Tech Boutique SaaS mobile UI in the spirit of modern fintech apps: crisp #f7f9fc canvas on an electric-blue studio backdrop, signature dual typography pairing expressive Calistoga serif headings with clean sans-serif UI labels and monospace metrics, glass-rimmed KPI tile, and electric cobalt (#0052ff) gradient pill primary buttons.", "kinetic-brutalism-mobile": "Design a Kinetic Brutalism mobile UI with loud street-zine energy: stark #000000, #ffffff, and acid-yellow #eaff00 palette, oversized tightly tracked bold display headings, thick 2.5px solid black bars, skewed ticker-style active tabs, animated diagonal hazard stripe accents, and hard offset shadows.", "flat-touch-first": "Design a Touch-First Flat Design mobile UI with strictly zero shadows and zero gradients: vivid solid 2D color blocking featuring a bright coral #ff5a5f header, crisp cobalt #1d4ed8 KPI tile, clean flat list rows, generous high-touch-target flat rectangular buttons, and bold geometric sans-serif typography.", "material-3-expressive": "Design a Google Material 3 Expressive mobile UI supporting light (#fff8f9) and dark (#1c1016) tonal themes: vibrant dynamic color palette pairing lush berry-magenta (#a83279), soft peach (#ffd8e4), and lime-mint (#d0f0c0), playful contrasting asymmetric shapes (24px asymmetric squircles alternating with pill cards), expressive bold display headings, and springy stadium-pill buttons.", "neo-brutalism-mobile": "Design a Neo-Brutalism mobile UI with playful pop-art sticker energy: warm cream #fff9eb screen over a soft violet #c4b5fd halftone backdrop, thick 2.5px solid #000000 borders, hard 3px 3px 0 #000000 offset shadows, vibrant color blocks in hot red #ff3b5c, vivid yellow #ffe135, and soft lilac #d8b4fe, plus subtly tilted sticker status pills.", "bold-typography-poster": "Design a Bold Typography Poster mobile UI modeled after a broadsheet editorial layout: warm newsprint #f7f4ee screen over a dark #181818 gallery backdrop, oversized edge-to-edge black serif headline paired with a massive vermilion #e63946 hero metric, stark negative space with crisp 1px horizontal rules instead of cards, and classic editorial underline CTAs.", "academia-scholarly": "Design a Dark Academia Scholarly mobile UI: warm aged parchment #f3ead8 screen framed in rich mahogany #2c1810 leather backdrop, antique brass #b08d57 double-hairline borders, an arch-top bookplate KPI frame, deep crimson #7f1d1d wax-seal accents and primary button, and classical editorial serif typography throughout.", "cyberpunk-mobile-hud": "Design a Cyberpunk Mobile HUD interface with tactical decker telemetry: deep #060911 OLED screen with subtle CRT scanlines, 45-degree chamfered polygon corners via clip-path on cards and buttons, neon cyan #00f0ff and acid magenta #ff006e glowing edges, and Orbitron sci-fi headings paired with monospace technical metadata.", "bitcoin-defi-mobile": "Design a Bitcoin DeFi Mobile wallet UI: obsidian #0a0b0f screen illuminated by a warm Bitcoin-gold #f7931a radial aura, dark frosted holographic cards with subtle golden 1px rims, bold metallic gold gradient hero metrics and primary button (linear-gradient #ffb347 to #f7931a), and precision monospace financial readouts.", "claymorphism-mobile": "Design a Claymorphism mobile UI with soft candy-silicone tactility: cotton-candy pastel gradient backdrop framing a puffy rounded phone viewport, inflated 16–20px pastel cards (baby blue, mint, peach, pink) with double glossy inner-white highlights and soft colored outer clay shadows, and bubbly rounded Fredoka typography.", "sketch-hand-drawn": "Design a Sketch Hand-Drawn mobile UI styled like a pocket notebook: cream #fdfaf0 dot-grid and lined sketchbook screen over a kraft #e5dcc5 backdrop, organic wobbly hand-inked border-radius outlines with offset pencil shadows, Kalam handwriting typography, highlighter status tags, and a slightly rotated #fef08a sticky-note quote pinned with a translucent masking-tape strip.", "neumorphism-mobile": "Design a Neumorphism mobile UI with seamless ceramic soft-UI depth supporting both light (#e3e8f0) and dark (#22262f) modes: monochromatic surface seamlessly matching the backdrop, dual-direction soft outer shadows for extruded cards and buttons, recessed inner dual shadows for the input well and quote container, and muted blue (#3b82f6) active indicator dots."}</script>
 <script>
 (function() {
   var root = document.documentElement;
@@ -30881,10 +30886,12 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
     ovt.textContent = tile.querySelector('.pg-zh').textContent;
     ove.textContent = tile.querySelector('.pg-en').textContent;
     ovid.textContent = '#' + currentModalId;
-    ovcopy.textContent = '复制 ID';
+    ovcopy.textContent = '复制提示词';
+    ovprompt.textContent = PROMPTS[currentModalId] || '';
     var clone = tile.querySelector('.mock').cloneNode(true);
     var z = Math.min(920, window.innerWidth - 32) / 560;
     clone.style.zoom = z;
+    document.querySelector('.pg-ovbox').style.width = Math.round(560 * z) + 'px';
     stage.innerHTML = '';
     stage.appendChild(clone);
     ov.hidden = false;
@@ -30910,13 +30917,31 @@ html.dark .pg-mode-dark { background: #27272a; color: #d4d4d8; }
   ov.addEventListener('click', function(e) {
     if (e.target === ov || e.target === ovx) closeModal();
   });
-  ovcopy.addEventListener('click', function() {
-    if (!currentModalId) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(currentModalId).then(function() {
-        ovcopy.textContent = '已复制';
-      });
+  var PROMPTS = JSON.parse(document.getElementById('pg-prompts').textContent);
+  var ovprompt = document.getElementById('pg-ovprompt');
+  function copyText(text, btn, label) {
+    function done() { btn.textContent = '已复制'; setTimeout(function() { btn.textContent = label; }, 1500); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+  ovcopy.addEventListener('click', function() {
+    if (currentModalId) copyText(PROMPTS[currentModalId] || '', ovcopy, '复制提示词');
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.pg-cp')).forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var tile = btn.closest('.pg-tile');
+      copyText(PROMPTS[tile.dataset.id] || '', btn, '复制提示词');
+    });
+    btn.addEventListener('keydown', function(e) { e.stopPropagation(); });
   });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && !ov.hidden) closeModal();
