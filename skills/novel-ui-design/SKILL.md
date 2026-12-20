@@ -12,7 +12,7 @@ description: Novel（剧鲸）前端页面的 UI/UX 设计与改版流程和视�
 - **默认：Vercel / Geist 风**，参考 Vercel 后台的部署详情页。不点名的页面一律用它。
 - **阅读类页面（作品详情、剧本阅读、报告、拆解结果）：编辑式（Editorial）**。
 
-风格名背后是一整套设计语言，「简约、高级」这类形容词只会让模型退回最常见的长相。两种风格落到 novel 上的具体写法见 [`references/style.md`](references/style.md)，实现前必读；19 种风格套在同一份样本上的效果对比见 [`references/style-previews.html`](references/style-previews.html)，用户想换风格时打开给他挑。
+风格名背后是一整套设计语言，「简约、高级」这类形容词只会让模型退回最常见的长相。两种风格落到 novel 上的具体写法见 [`references/style.md`](references/style.md)，实现前必读；20 种风格套在同一份样本上的效果对比见 [`references/style-previews.html`](references/style-previews.html)，用户想换风格时打开给他挑。
 
 ## 用户的固定偏好（每次出稿都带上，优先于风格原版）
 
