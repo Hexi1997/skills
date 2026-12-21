@@ -108,4 +108,13 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 - 「需要取舍」：涉及信息架构或产品判断、没有唯一正确答案的。每条：位置 / 问题 / 2 个可选方向及各自代价。最多 5 条，按影响排序。
 ```
 
-拿到结果后：「明确违规」直接改、重新截图；「需要取舍」原样转给用户。评审说三句推错了，先改三句，再看原型是否要跟着改。
+拿到结果后：「明确违规」直接改；「需要取舍」按 SKILL.md A3 的顺序自己拍板，写进原型顶部的「设计取舍」，不转给用户；然后重新截图。评审说三句推错了，先改三句，再看原型是否要跟着改。
+
+原型顶部三句下面加一个可折叠小节：
+
+```html
+<details class="mx-auto max-w-6xl px-5 pt-2 text-[13px] text-muted-foreground">
+  <summary class="cursor-pointer">设计取舍</summary>
+  <ul class="mt-2 space-y-1"><li>选了什么 · 为什么</li></ul>
+</details>
+```
