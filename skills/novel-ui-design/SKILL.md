@@ -16,7 +16,7 @@ description: Novel（剧鲸）前端页面的设计流程和视觉规范。需�
 spec 写完、有成块界面改动（新页面、改版、新弹窗）时，提醒一句「要不要先出原型？」，用户说要才出原型。用户直接要改页面时不出原型，走 1、4。原型管好不好用，写完代码的页面管好不好看。
 
 1. **出稿**：加载 `frontend-design`，带上风格和 spec（没有 spec 就用用户的原话）。
-   - 原型：按 [`references/prototype.md`](references/prototype.md) 出可交互的单文件 HTML，存 `~/whale/novel-prototypes/<YYYY-MM-DD>-<需求名>/`。spec 里写的布局只当提示，页面层级能少一层就少一层。
+   - 原型：按 [`references/prototype.md`](references/prototype.md) 出可交互的单文件 HTML，存 `~/whale/novel-prototypes/<YYYY-MM-DD>-<需求名>/`。spec 里顺带写的页面布局不用照搬，按好用来定。
    - 写代码：改哪个前端按仓库 `docs/rules/frontend.md`；重做旧页面不读旧代码。
 2. **原型评审**：按 prototype.md 派新上下文子代理，扮演真实普通用户在浏览器里实际操作原型，只看好不好用。问题直接改；有几种改法时选普通用户用起来更顺的，写进原型顶部「设计取舍」。
 3. **交付**（原型）：打开原型（附评审截图），用户只说满不满意。确认后把要点写进 spec「界面」一节；写代码时原型只当参考。
