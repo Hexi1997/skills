@@ -43,6 +43,8 @@ spec 写完、这次涉及**成块的界面改动**（新页面、改版、新�
 
 加载 `frontend-design` skill，需求里写明：点名风格 + 固定偏好 + A1 的三句 + 从参考库挑的截图。按 [`references/prototype.md`](references/prototype.md) 的模板出**单文件静态 HTML**：web-chat 的 zinc 变量和字体、亮暗切换、正常 / 空 / 出错 / 运行中等状态切换，数据用 spec 里真实形态的假数据。默认只出一版。
 
+spec 里顺带写了布局（几个页签、用卡片还是列表）时只当提示：和 `style.md`「页面套路」冲突以套路为准，页面层级能少一层就少一层。
+
 存到 `~/whale/novel-prototypes/<YYYY-MM-DD>-<需求名>/prototype.html`（仓库外，不提交）。
 
 完成标准：每个页面和弹窗都在、每种状态都能切到、亮暗都能看。
