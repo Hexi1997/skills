@@ -61,7 +61,6 @@ body { @apply bg-background text-foreground font-sans antialiased; }
     <select onchange="document.body.dataset.state=this.value" class="rounded bg-transparent px-1">
       <option value="normal">正常</option><option value="empty">空</option><option value="error">出错</option><option value="running">运行中</option>
     </select>
-    <button onclick="document.querySelector('main').classList.toggle('max-w-[400px]')" class="rounded px-2 py-1 hover:bg-background/15">400px</button>
   </div>
   <script>
     const sync = () => document.querySelectorAll('[data-show]').forEach(el => el.style.display = el.dataset.show.split(' ').includes(document.body.dataset.state) ? '' : 'none')
@@ -74,7 +73,7 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 
 ## 评审
 
-先截图存到原型目录的 `screens/`：每个页面亮色、暗色、400px 宽各一张，每种非正常状态各一张。再派新上下文子代理（general-purpose），不给你的设计思路：
+先截图存到原型目录的 `screens/`：每个页面亮色、暗色各一张，每种非正常状态各一张。再派新上下文子代理（general-purpose），不给你的设计思路：
 
 ```
 你是界面评审，只读，不改文件。
@@ -87,7 +86,7 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 2. 缩小看 3 秒内能看出结论吗？有没有误导人的展示？
 3. 主次清楚吗，一屏是否只有一个主按钮，字号是否超过 4 级？
 4. 同一概念叫法、单位是否统一，同一信息是否重复？
-5. 各状态像样吗？暗色是否刺眼或看不见？400px 是否溢出？
+5. 各状态像样吗？暗色是否刺眼或看不见？
 6. 页面和层级能不能更少？每个大数字是否只回答一个问题？
 
 输出：「明确违规」每条写位置 / 问题 / 改法；「需要取舍」最多 5 条，每条写两个方向及代价。
