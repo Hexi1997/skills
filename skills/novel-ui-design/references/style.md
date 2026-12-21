@@ -36,7 +36,7 @@
 
 **web**（`apps/web/src/styles/globals.css`，暗色是 `[data-theme='dark']`）：底色用 `--surface-quiet / --surface-hover / --surface-selected`、`--panel-subtle`；文字用 `--text-primary/secondary/muted`；描边按 `apps/web/AGENTS.md` 走 `--shadow-border*` 与 `--border-selected`。
 
-**状态色**：正常用灰阶（如状态点 `bg-zinc-400 dark:bg-zinc-500`）；出问题只用一种警示色琥珀（`text-amber-600 dark:text-amber-400`，色块 `bg-amber-500/10`）；变好用 `font-semibold` 加 ↑，不用绿色。危险操作按钮也用琥珀或中性色。web 的 `--warning-color` 对应琥珀。
+**状态色**：默认灰阶（如状态点 `bg-zinc-400 dark:bg-zinc-500`）；需要表达状态时用语义色，小面积、克制：成功绿（`text-emerald-600 dark:text-emerald-400`）、警告琥珀（`text-amber-600 dark:text-amber-400`，色块 `bg-amber-500/10`）、错误红（`text-red-600 dark:text-red-400`，危险操作按钮也可用）。同一屏几种状态色并存时用降饱和的色值，别让高饱和红绿直接撞在一起。web 用 `--success-color / --warning-color / --danger-color` 等语义变量。
 
 ## 线条与容器
 
