@@ -43,12 +43,8 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 </style>
 </head>
 <body data-state="normal">
-  <!-- 顶部：三句 + 设计取舍，截图评审时可收起 -->
-  <details open class="mx-auto max-w-6xl px-5 pt-4 text-[13px] text-muted-foreground">
-    <summary class="cursor-pointer">这页要回答的问题</summary>
-    <ul class="mt-2 space-y-1"><li>回答什么问题：…</li><li>第一眼看什么：…</li><li>主操作：…</li></ul>
-  </details>
-  <details class="mx-auto max-w-6xl px-5 pt-2 text-[13px] text-muted-foreground">
+  <!-- 顶部：设计取舍，截图评审时可收起 -->
+  <details class="mx-auto max-w-6xl px-5 pt-4 text-[13px] text-muted-foreground">
     <summary class="cursor-pointer">设计取舍</summary>
     <ul class="mt-2 space-y-1"><li>选了什么 · 为什么</li></ul>
   </details>
@@ -87,7 +83,7 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 风格：<风格名>，在这个风格之内挑问题。
 
 只审界面和交互，逐项看：
-1. 顶部三句和需求对得上吗，有没有推错、漏掉的？
+1. 需求里要的页面、弹窗、状态都有吗？
 2. 缩小看 3 秒内能看出结论吗？有没有误导人的展示？
 3. 主次清楚吗，一屏是否只有一个主按钮，字号是否超过 4 级？
 4. 同一概念叫法、单位是否统一，同一信息是否重复？
@@ -96,5 +92,3 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 
 输出：「明确违规」每条写位置 / 问题 / 改法；「需要取舍」最多 5 条，每条写两个方向及代价。
 ```
-
-评审说三句推错了，先改三句，再看原型要不要跟着改。
