@@ -7,7 +7,9 @@ description: Novel（剧鲸）前端页面的设计流程和视觉规范。需�
 
 ## 风格
 
-默认 **Vercel / Geist 风**；阅读类页面（作品、剧本、报告、拆解结果）用**编辑式**。写法见 [`references/style.md`](references/style.md)，出稿前读。用户想换风格时打开 [`references/style-previews.html`](references/style-previews.html) 给他挑。
+默认 **Vercel / Geist 风**；阅读类页面（作品、剧本、报告、拆解结果）用**编辑式**。只点名风格，具体怎么做自己发挥。用户想换风格时打开 [`references/style-previews.html`](references/style-previews.html) 给他挑。
+
+落地用项目现有的变量和组件：web-chat 看 `src/app/globals.css`、`src/components/ui/`；web 看 `apps/web/AGENTS.md`。
 
 ## 固定偏好（每次出稿都带上）
 
@@ -28,7 +30,7 @@ spec 写完、有成块界面改动（新页面、改版、新弹窗）时，提
 
 1. **三句**：每个页面和弹窗写「回答什么问题、第一眼看什么、主操作是什么」，具体到业务。
 2. **出稿**：加载 `frontend-design`，带上风格、固定偏好、三句、参考库截图。
-   - 原型：按 [`references/prototype.md`](references/prototype.md) 出单文件 HTML，存 `~/whale/novel-prototypes/<YYYY-MM-DD>-<需求名>/`。spec 里写的布局只当提示，和 style.md「页面套路」冲突以套路为准。
+   - 原型：按 [`references/prototype.md`](references/prototype.md) 出单文件 HTML，存 `~/whale/novel-prototypes/<YYYY-MM-DD>-<需求名>/`。spec 里写的布局只当提示，页面层级能少一层就少一层。
    - 写代码：改哪个前端按仓库 `docs/rules/frontend.md`；重做旧页面不读旧代码。
 3. **评审**（原型）：按 prototype.md 派新上下文子代理看截图评审。明确违规直接改；取舍自己拍板（第一眼更清楚 > 固定偏好 > 参考库先例 > 更简单），写进原型顶部「设计取舍」。
 4. **交付**（原型）：打开原型和截图，用户只说满不满意。确认后把要点写进 spec「界面」一节；写代码时原型只当参考。
