@@ -9,7 +9,7 @@
 
 ## 风格落地
 
-**Vercel / Geist 风（默认）**，已在黄金测试集页验证（web-chat `modules/collab-skills/golden/GoldenSkillPageVercel.tsx`）：
+**Vercel / Geist 风（默认）**，已在黄金测试集页验证（web-chat `modules/collab-skills/golden/`，截图见 `gallery/gallery.md`）：
 
 - **结论区**：超大数字（如通过率 `text-7xl font-semibold tracking-tight tabular-nums`）+ 旁边「小圆点 + 一个词」的状态（全部通过 / 1 条有错），下一行一句对比（比 v56 已发布 ↑3.3 个点 · 1 条变好）。
 - **元信息**：等宽小字（`font-mono text-xs`）排成两行网格，标签用 `text-muted-foreground`，不加分隔线。
