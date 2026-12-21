@@ -2,12 +2,13 @@
 
 ## 原型
 
-单文件 HTML，双击能开。Tailwind v4 浏览器版 + web-chat 的 zinc 变量 + Geist 字体，类名和项目一致。
+单文件 HTML，**可交互**：像真产品一样能点着用。Tailwind v4 浏览器版 + web-chat 的 zinc 变量 + Geist 字体，类名和项目一致。
 
-- 数据用 spec 里真实形态的假数据（真实长度、真实量级、中英混排）。
-- spec 里出现的状态都能切到，没有的不硬造；一块属于多个状态时写 `data-show="error running"`。
-- 弹窗直接画成打开的样子放在页面下方，标题注明「弹窗：xxx」。
-- 只画界面，交互用最少的 JS 示意。
+- **能走完主流程**：需求里的典型任务从头点到尾，页面之间用 hash 路由跳转（`#/list`、`#/detail/1`），浏览器后退能回去。
+- **真交互**：弹窗真弹出、能关；页签、展开、筛选、下拉真能切；表单能输入，提交后有反馈（toast、列表多一条、进入运行中）；操作改的是内存里的假数据，页面跟着变。
+- **假数据**：按 spec 的真实形态写在一个 `data` 对象里（真实长度、真实量级、中英混排），条数够看出多条时的样子。
+- **状态**：spec 里出现的状态（空、出错、运行中等）能从右下角控制条切到，也能由操作自然触发；没有的不硬造。
+- 不接后端，不写真实业务逻辑；交互用原生 JS 即可，复杂的可用 Alpine.js（`https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js`）。
 
 ```html
 <!doctype html>
@@ -49,11 +50,17 @@ body { @apply bg-background text-foreground font-sans antialiased; }
     <ul class="mt-2 space-y-1"><li>选了什么 · 为什么</li></ul>
   </details>
 
-  <!-- 每个页面 / 弹窗一个 section；状态相关的块用 data-show 标出，没标的所有状态都显示 -->
+  <!-- 每个页面一个 section[data-route]，按 location.hash 显示；状态相关的块用 data-show 标出 -->
   <main class="mx-auto max-w-6xl px-5 pb-24 pt-8">
-    <div data-show="normal">…</div>
-    <div data-show="empty">…</div>
+    <section data-route="list">
+      <div data-show="normal">…</div>
+      <div data-show="empty">…</div>
+    </section>
+    <section data-route="detail">…</section>
   </main>
+
+  <!-- 弹窗用原生 dialog：el.showModal() 打开，el.close() 关闭 -->
+  <dialog id="dlg-example" class="m-auto w-[480px] rounded-xl border border-border bg-background p-0 text-foreground backdrop:bg-black/40">…</dialog>
 
   <!-- 右下角控制条，不属于设计 -->
   <div class="fixed bottom-3 right-3 z-50 flex gap-1 rounded-lg bg-foreground/90 p-1 text-xs text-background shadow-lg">
@@ -63,9 +70,13 @@ body { @apply bg-background text-foreground font-sans antialiased; }
     </select>
   </div>
   <script>
+    // 状态切换
     const sync = () => document.querySelectorAll('[data-show]').forEach(el => el.style.display = el.dataset.show.split(' ').includes(document.body.dataset.state) ? '' : 'none')
     new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['data-state'] }); sync()
     document.querySelector('select').value = document.body.dataset.state
+    // 路由：#/detail/1 → 显示 data-route="detail"，参数自己从 hash 取
+    const route = () => { const name = (location.hash.slice(2) || 'list').split('/')[0]; document.querySelectorAll('[data-route]').forEach(el => el.hidden = el.dataset.route !== name) }
+    addEventListener('hashchange', route); route()
   </script>
 </body>
 </html>
@@ -73,12 +84,12 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 
 ## 评审
 
-先截图存到原型目录的 `screens/`：每个页面亮色、暗色各一张，每种非正常状态各一张。再派新上下文子代理（general-purpose），不给你的设计思路：
+在原型目录起一个静态服务（`python3 -m http.server <端口>`），派新上下文子代理（general-purpose）用浏览器实际操作原型，不给你的设计思路：
 
 ```
 你是这个功能的真实普通用户，第一次用它。只读，不改文件。
 需求文档：<spec 路径>（先通读，弄清你是谁、来这里要办成什么事）
-原型：<prototype.html 路径>（能打开就实际点一遍：展开、切状态、开弹窗）；截图：<screens/ 路径>（逐张看）
+原型：http://localhost:<端口>/prototype.html。用浏览器工具（Claude in Chrome）打开，像真用户一样点：走页面、开关弹窗、填表单、切页签；右下角控制条可切亮暗和空 / 出错 / 运行中等状态。遇到问题截图存到 <原型目录>/screens/，文件名写清哪一步。
 
 按需求里的典型任务，一件件试着完成，边用边记：
 - 易用：哪一步找不到入口、看不懂、要多点、要来回跳、容易点错或误解？
@@ -86,5 +97,5 @@ body { @apply bg-background text-foreground font-sans antialiased; }
 - 项目风格：项目是 <风格名>，和 web-chat 现有页面放在一起是否协调？哪里显得突兀？
 
 不评功能实现和代码。
-输出：问题清单，按影响从大到小排，每条写「位置 / 我遇到了什么 / 建议怎么改」；最后一句说整体用起来顺不顺。
+输出：问题清单，按影响从大到小排，每条写「位置 / 我遇到了什么（附截图文件名）/ 建议怎么改」；最后一句说整体用起来顺不顺。
 ```
