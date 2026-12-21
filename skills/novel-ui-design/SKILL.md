@@ -11,19 +11,15 @@ description: Novel（剧鲸）前端页面的设计流程和视觉规范。需�
 
 落地用项目现有的变量和组件：web-chat 看 `src/app/globals.css`、`src/components/ui/`；web 看 `apps/web/AGENTS.md`。
 
-## 参考库
-
-[`references/gallery/gallery.md`](references/gallery/gallery.md)：用户认可过的页面截图和「好在哪」。出稿时挑 1～2 张附上，不给代码。用户认可页面时问一句「加入参考库吗」。
-
 ## 流程
 
 spec 写完、有成块界面改动（新页面、改版、新弹窗）时，提醒一句「要不要先出原型？」，用户说要才出原型。用户直接要改页面时不出原型，走 1、2、5。
 
 1. **三句**：每个页面和弹窗写「回答什么问题、第一眼看什么、主操作是什么」，具体到业务。
-2. **出稿**：加载 `frontend-design`，带上风格、三句、参考库截图。
+2. **出稿**：加载 `frontend-design`，带上风格和三句。
    - 原型：按 [`references/prototype.md`](references/prototype.md) 出单文件 HTML，存 `~/whale/novel-prototypes/<YYYY-MM-DD>-<需求名>/`。spec 里写的布局只当提示，页面层级能少一层就少一层。
    - 写代码：改哪个前端按仓库 `docs/rules/frontend.md`；重做旧页面不读旧代码。
-3. **评审**（原型）：按 prototype.md 派新上下文子代理看截图评审。明确违规直接改；取舍自己拍板（第一眼更清楚 > 参考库先例 > 更简单），写进原型顶部「设计取舍」。
+3. **评审**（原型）：按 prototype.md 派新上下文子代理看截图评审。明确违规直接改；取舍自己拍板（第一眼更清楚 > 更简单），写进原型顶部「设计取舍」。
 4. **交付**（原型）：打开原型和截图，用户只说满不满意。确认后把要点写进 spec「界面」一节；写代码时原型只当参考。
 5. **自查**（代码）：起服务截亮、暗、400px 宽、各状态；一屏一个主按钮；缩小看 3 秒内能看出结论。web-chat 直接开它自己的端口，暗色 web-chat 加 `.dark`、web 用 `data-theme="dark"`。
 
