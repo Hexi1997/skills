@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read the user's most recently flagged Feishu messages with the chat around them, then un-flag them.
 
-  flagged.py read [-n N] [--after MIN] [--before MIN] [--hours H] [--out DIR]
+  flagged.py read [-n N] [--after MIN] [--before MIN] [--out DIR]
   flagged.py done [--out DIR]
 
 `read` prints Markdown and records what it read in DIR/state.json.
@@ -79,16 +79,12 @@ def read(args):
     data = cli('im', '+flag-list', '--as', 'user', '--page-all', '--format', 'json')
     by_id = {m.get('message_id'): m for m in data.get('messages') or []}
     flags = sorted(data.get('flag_items') or [], key=lambda f: -ms(f.get('create_time')))
-    cutoff = time.time() * 1000 - args.hours * 3600 * 1000
-    recent = [f for f in flags if ms(f.get('create_time')) >= cutoff]
-    picked = recent[:args.n]
+    picked = flags[:args.n]
     if not picked:
-        newest = hhmm(ms(flags[0]['create_time'])) if flags else '无'
-        print(f'最近 {args.hours:g} 小时内没有新标记的消息（共有 {len(flags)} 条旧标记，最新一条标记于 {newest}）。'
-              f'确认要读旧标记时加 --hours 放宽范围。')
+        print('标记列表是空的：还没有标记任何消息。')
         return
     if len(picked) < args.n:
-        print(f'> 要 {args.n} 条，最近 {args.hours:g} 小时内只有 {len(picked)} 条标记。\n')
+        print(f'> 要 {args.n} 条，标记列表里只有 {len(picked)} 条。\n')
 
     shutil.rmtree(args.out, ignore_errors=True)
     os.makedirs(args.out, exist_ok=True)
@@ -156,7 +152,6 @@ def main():
     r.add_argument('-n', type=int, default=1, help='读最近几条标记（默认 1）')
     r.add_argument('--after', type=int, default=60, help='从被标记的消息起往后取多少分钟的聊天（默认 60）')
     r.add_argument('--before', type=int, default=0, help='往前取多少分钟（默认 0：被标记的就是问题的第一条）')
-    r.add_argument('--hours', type=float, default=24, help='只认最近多少小时内标记的（默认 24，防止读到旧标记）')
     r.add_argument('--out', default=DEFAULT_OUT)
     r.set_defaults(run=read)
     d = sub.add_parser('done')
