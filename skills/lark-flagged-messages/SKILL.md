@@ -1,6 +1,6 @@
 ---
 name: lark-flagged-messages
-description: Use when the user points at something in Feishu (飞书 / Lark) chat by flagging it and asks you to look (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-flagged-messages"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group: reads its latest messages.
+description: Use when the user points at something in Feishu (飞书 / Lark) chat by flagging it and asks you to look (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-flagged-messages"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group, in which case it reads the group's latest messages.
 ---
 
 # lark-flagged-messages
