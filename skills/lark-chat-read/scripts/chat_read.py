@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Read the user's most recently flagged Feishu messages with the chat around them, then un-flag them.
 
-  flagged.py read [-n N] [--after MIN] [--before MIN] [--out DIR]
-  flagged.py chat CHAT_ID [-n N] [--out DIR]
-  flagged.py done [--out DIR]
+  chat_read.py flagged [-n N] [--after MIN] [--before MIN] [--out DIR]
+  chat_read.py chat CHAT_ID [-n N] [--out DIR]
+  chat_read.py done [--out DIR]
 
-`read` prints Markdown and records what it read in DIR/state.json.
+`flagged` prints Markdown and records what it read in DIR/state.json.
 `chat` prints the latest N messages of a chat given its ID (群设置最下面的「会话 ID」).
 `done` cancels only the flags recorded there and deletes DIR.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 
-DEFAULT_OUT = os.path.join(tempfile.gettempdir(), 'lark-flagged-messages')
+DEFAULT_OUT = os.path.join(tempfile.gettempdir(), 'lark-chat-read')
 
 
 def cli(*args, cwd=None):
@@ -124,7 +124,7 @@ def read(args):
         state.extend({'message_id': e['id'], 'chat_id': chat_id} for e in entries)
     with open(os.path.join(args.out, 'state.json'), 'w') as fh:
         json.dump(state, fh)
-    print(f'看完后运行 `flagged.py done` 取消这 {len(state)} 条标记并删除下载的文件。')
+    print(f'看完后运行 `chat_read.py done` 取消这 {len(state)} 条标记并删除下载的文件。')
 
 
 def print_messages(messages, marked=()):
@@ -158,13 +158,13 @@ def chat(args):
     print_files(work)
     with open(os.path.join(args.out, 'state.json'), 'w') as fh:
         json.dump([], fh)
-    print('\n看完后运行 `flagged.py done` 删除下载的文件。')
+    print('\n看完后运行 `chat_read.py done` 删除下载的文件。')
 
 
 def done(args):
     path = os.path.join(args.out, 'state.json')
     if not os.path.exists(path):
-        sys.exit('没有待取消的标记（还没运行过 read，或已经 done 过）。')
+        sys.exit('没有待取消的标记（还没读过，或已经 done 过）。')
     state = json.load(open(path))
     for item in state:
         # Flags made from a message live on the message layer; the default double-cancel also tries the
@@ -177,7 +177,7 @@ def done(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
-    r = sub.add_parser('read')
+    r = sub.add_parser('flagged')
     r.add_argument('-n', type=int, default=1, help='读最近几条标记（默认 1）')
     r.add_argument('--after', type=int, default=60, help='从被标记的消息起往后取多少分钟的聊天（默认 60）')
     r.add_argument('--before', type=int, default=0, help='往前取多少分钟（默认 0：被标记的就是问题的第一条）')
