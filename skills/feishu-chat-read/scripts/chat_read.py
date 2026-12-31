@@ -12,7 +12,7 @@
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 
-DEFAULT_OUT = os.path.join(tempfile.gettempdir(), 'lark-chat-read')
+DEFAULT_OUT = os.path.join(tempfile.gettempdir(), 'feishu-chat-read')
 
 
 def cli(*args, cwd=None):

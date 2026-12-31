@@ -1,9 +1,9 @@
 ---
-name: lark-chat-read
-description: Use when the user asks you to look at a Feishu (飞书 / Lark) group chat, pointing at it either by flagging a message or by pasting a chat ID (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-chat-read"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group, in which case it reads the group's latest messages.
+name: feishu-chat-read
+description: Use when the user asks you to look at a Feishu (飞书 / Lark) group chat, pointing at it either by flagging a message or by pasting a chat ID (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"feishu-chat-read"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group, in which case it reads the group's latest messages.
 ---
 
-# lark-chat-read
+# feishu-chat-read
 
 用户在飞书里给问题的第一条消息点「标记」，这里读出这条消息和它后面的聊天，看完取消标记。
 
