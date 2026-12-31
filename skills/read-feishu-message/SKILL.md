@@ -1,9 +1,9 @@
 ---
-name: feishu-chat-read
-description: Use when the user asks you to look at a Feishu (飞书 / Lark) group chat, pointing at it either by flagging a message or by pasting a chat ID (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"feishu-chat-read"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group, in which case it reads the group's latest messages.
+name: read-feishu-message
+description: Use when the user asks you to look at a Feishu (飞书 / Lark) group chat, pointing at it either by flagging a message or by pasting a chat ID (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"read-feishu-message"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group, in which case it reads the group's latest messages.
 ---
 
-# feishu-chat-read
+# read-feishu-message
 
 用户在飞书里给问题的第一条消息点「标记」，这里读出这条消息和它后面的聊天，看完取消标记。
 
@@ -19,15 +19,15 @@ description: Use when the user asks you to look at a Feishu (飞书 / Lark) grou
 1. **读**：运行脚本，数量取用户说的，没说就是 1。
 
    ```bash
-   python3 -I <skill 目录>/scripts/chat_read.py flagged            # 最近 1 条
-   python3 -I <skill 目录>/scripts/chat_read.py flagged -n 3       # 最近 3 条
+   python3 -I <skill 目录>/scripts/read_message.py flagged            # 最近 1 条
+   python3 -I <skill 目录>/scripts/read_message.py flagged -n 3       # 最近 3 条
    ```
 
    用户贴的是会话 ID 时，读这个群最近的消息（默认 30 条，最多 50）：
 
    ```bash
-   python3 -I <skill 目录>/scripts/chat_read.py chat oc_xxx          # 最近 30 条
-   python3 -I <skill 目录>/scripts/chat_read.py chat oc_xxx -n 50
+   python3 -I <skill 目录>/scripts/read_message.py chat oc_xxx          # 最近 30 条
+   python3 -I <skill 目录>/scripts/read_message.py chat oc_xxx -n 50
    ```
 
    标记方式的输出按群分段，被标记的消息行首带 `>>`，同一个群里时间相近的几条标记合并成一段。图片和文件会下载到临时目录，路径列在每段末尾。
@@ -39,7 +39,7 @@ description: Use when the user asks you to look at a Feishu (飞书 / Lark) grou
 4. **收尾**：问题看完（已经把结论告诉用户）后运行：
 
    ```bash
-   python3 -I <skill 目录>/scripts/chat_read.py done
+   python3 -I <skill 目录>/scripts/read_message.py done
    ```
 
    它只取消这次读到的那几条标记，并删除下载的文件；按会话 ID 读的只删文件。读完没看懂、还要回头再读时先别 `done`。

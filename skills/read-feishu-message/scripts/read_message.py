@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Read the user's most recently flagged Feishu messages with the chat around them, then un-flag them.
 
-  chat_read.py flagged [-n N] [--after MIN] [--before MIN] [--hours H] [--out DIR]
-  chat_read.py chat CHAT_ID [-n N] [--out DIR]
-  chat_read.py done [--out DIR]
+  read_message.py flagged [-n N] [--after MIN] [--before MIN] [--hours H] [--out DIR]
+  read_message.py chat CHAT_ID [-n N] [--out DIR]
+  read_message.py done [--out DIR]
 
 `flagged` prints Markdown and records what it read in DIR/state.json.
 `chat` prints the latest N messages of a chat given its ID (群设置最下面的「会话 ID」).
@@ -12,7 +12,7 @@
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 
-DEFAULT_OUT = os.path.join(tempfile.gettempdir(), 'feishu-chat-read')
+DEFAULT_OUT = os.path.join(tempfile.gettempdir(), 'read-feishu-message')
 
 
 def cli(*args, cwd=None):
@@ -126,7 +126,7 @@ def read(args):
         state.extend({'message_id': e['id'], 'chat_id': chat_id} for e in entries)
     with open(os.path.join(args.out, 'state.json'), 'w') as fh:
         json.dump(state, fh)
-    print(f'看完后运行 `chat_read.py done` 取消这 {len(state)} 条标记并删除下载的文件。')
+    print(f'看完后运行 `read_message.py done` 取消这 {len(state)} 条标记并删除下载的文件。')
 
 
 def print_messages(messages, marked=()):
@@ -160,7 +160,7 @@ def chat(args):
     print_files(work)
     with open(os.path.join(args.out, 'state.json'), 'w') as fh:
         json.dump([], fh)
-    print('\n看完后运行 `chat_read.py done` 删除下载的文件。')
+    print('\n看完后运行 `read_message.py done` 删除下载的文件。')
 
 
 def done(args):
