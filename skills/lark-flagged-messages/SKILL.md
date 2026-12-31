@@ -1,13 +1,18 @@
 ---
 name: lark-flagged-messages
-description: Use when the user points at something in Feishu (飞书 / Lark) chat by flagging it and asks you to look (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-flagged-messages"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count.
+description: Use when the user points at something in Feishu (飞书 / Lark) chat by flagging it and asks you to look (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-flagged-messages"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count. Also use when the user pastes a Feishu chat ID (会话 ID, `oc_…`) and asks to look at that group: reads its latest messages.
 ---
 
 # lark-flagged-messages
 
 用户在飞书里给问题的第一条消息点「标记」，这里读出这条消息和它后面的聊天，看完取消标记。
 
-为什么用标记：飞书客户端复制不出群 ID；群二维码、群分享链接、「复制消息链接」里只有解析不了的口令。标记只对本人可见，自带消息和所在的群。
+两种入口：
+
+- **标记**（指到具体某条消息）：标记只对本人可见，自带消息和所在的群。
+- **会话 ID**（指到整个群）：飞书群「设置」最下面有「会话 ID：oc_…」，旁边可以一键复制。用户贴了 `oc_` 开头的 ID 就走这个。
+
+群二维码、群分享链接、「复制消息链接」里只有解析不了的口令，用不了。
 
 ## 流程
 
@@ -18,7 +23,14 @@ description: Use when the user points at something in Feishu (飞书 / Lark) cha
    python3 -I <skill 目录>/scripts/flagged.py read -n 3       # 最近 3 条
    ```
 
-   输出按群分段，被标记的消息行首带 `>>`，同一个群里时间相近的几条标记合并成一段。图片和文件会下载到临时目录，路径列在每段末尾。
+   用户贴的是会话 ID 时，读这个群最近的消息（默认 30 条，最多 50）：
+
+   ```bash
+   python3 -I <skill 目录>/scripts/flagged.py chat oc_xxx          # 最近 30 条
+   python3 -I <skill 目录>/scripts/flagged.py chat oc_xxx -n 50
+   ```
+
+   标记方式的输出按群分段，被标记的消息行首带 `>>`，同一个群里时间相近的几条标记合并成一段。图片和文件会下载到临时目录，路径列在每段末尾。
 
 2. **看图**：聊天里的截图通常就是问题本身。用 Read 打开列出的图片再下结论，不要只看文字。
 
@@ -30,13 +42,13 @@ description: Use when the user points at something in Feishu (飞书 / Lark) cha
    python3 -I <skill 目录>/scripts/flagged.py done
    ```
 
-   它只取消这次读到的那几条标记，并删除下载的文件。读完没看懂、还要回头再读时先别 `done`。
+   它只取消这次读到的那几条标记，并删除下载的文件；按会话 ID 读的只删文件。读完没看懂、还要回头再读时先别 `done`。
 
 ## 参数
 
 | 参数 | 默认 | 什么时候改 |
 |---|---|---|
-| `-n` | 1 | 用户说了数量（"最近 3 条"、"我标了两条"） |
+| `-n` | `read` 为 1，`chat` 为 30 | 用户说了数量（"最近 3 条"、"我标了两条"、"看最近 50 条"） |
 | `--after` | 60 | 从被标记的消息起往后取多少分钟。讨论拖得久、没读到结尾时调大，如 `--after 240` |
 | `--before` | 0 | 往前取多少分钟。用户标记的一般就是问题的第一条，所以默认不往前；只有读出来明显缺前因时才加 |
 
