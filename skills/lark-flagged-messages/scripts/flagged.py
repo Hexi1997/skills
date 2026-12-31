@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read the user's most recently flagged Feishu messages with the chat around them, then un-flag them.
 
-  flagged.py read [-n N] [--context MIN] [--hours H] [--out DIR]
+  flagged.py read [-n N] [--after MIN] [--before MIN] [--hours H] [--out DIR]
   flagged.py done [--out DIR]
 
 `read` prints Markdown and records what it read in DIR/state.json.
@@ -101,7 +101,7 @@ def read(args):
         entry = {'id': flag['item_id'], 'sent': ms(message.get('create_time')), 'flagged': ms(flag['create_time'])}
         # Flags close together in one chat share a single excerpt instead of repeating it.
         group = next((g for g in groups if g['chat_id'] == message['chat_id']
-                      and any(abs(e['sent'] - entry['sent']) <= 2 * args.context * 60000 for e in g['entries'])), None)
+                      and any(abs(e['sent'] - entry['sent']) <= (args.after + args.before) * 60000 for e in g['entries'])), None)
         if group:
             group['entries'].append(entry)
         else:
@@ -109,8 +109,8 @@ def read(args):
     for index, group in enumerate(groups, 1):
         chat_id, entries = group['chat_id'], group['entries']
         ids = {e['id'] for e in entries}
-        start = min(e['sent'] for e in entries) - args.context * 60000
-        end = max(e['sent'] for e in entries) + args.context * 60000
+        start = min(e['sent'] for e in entries) - args.before * 60000 - 1000
+        end = max(e['sent'] for e in entries) + args.after * 60000
         work = os.path.join(args.out, str(index))
         os.makedirs(work, exist_ok=True)
         listing = cli('im', '+chat-messages-list', '--as', 'user', '--chat-id', chat_id, '--order', 'asc',
@@ -118,7 +118,8 @@ def read(args):
                       '--page-all', '--no-reactions', '--download-resources', '--format', 'json', cwd=work)
         messages = listing.get('messages') or listing.get('items') or []
         print(f'## {index}. {chat_name(chat_id)}（标记了 {len(entries)} 条，最近一次标记于 {hhmm(max(e["flagged"] for e in entries))}）\n')
-        print(f'被标记的消息前面带 `>>`，前后各取 {args.context} 分钟，共 {len(messages)} 条。\n')
+        scope = f'从被标记的消息起往后 {args.after} 分钟' + (f'、往前 {args.before} 分钟' if args.before else '')
+        print(f'被标记的消息前面带 `>>`，{scope}，共 {len(messages)} 条。\n')
         for item in messages:
             mark = '>>' if item.get('message_id') in ids else '  '
             body = re.sub(r'\s*\n\s*', ' ⏎ ', text_of(item))
@@ -153,7 +154,8 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     r = sub.add_parser('read')
     r.add_argument('-n', type=int, default=1, help='读最近几条标记（默认 1）')
-    r.add_argument('--context', type=int, default=30, help='被标记消息前后各取多少分钟的聊天（默认 30）')
+    r.add_argument('--after', type=int, default=60, help='从被标记的消息起往后取多少分钟的聊天（默认 60）')
+    r.add_argument('--before', type=int, default=0, help='往前取多少分钟（默认 0：被标记的就是问题的第一条）')
     r.add_argument('--hours', type=float, default=24, help='只认最近多少小时内标记的（默认 24，防止读到旧标记）')
     r.add_argument('--out', default=DEFAULT_OUT)
     r.set_defaults(run=read)

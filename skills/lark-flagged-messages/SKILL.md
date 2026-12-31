@@ -1,11 +1,11 @@
 ---
 name: lark-flagged-messages
-description: Use when the user points at something in Feishu (飞书 / Lark) chat by flagging it and asks you to look (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-flagged-messages"). Reads the user's most recently flagged message(s) with the surrounding chat and images, then un-flags them. Default is the latest one; the user can give a count.
+description: Use when the user points at something in Feishu (飞书 / Lark) chat by flagging it and asks you to look (用户提到 "看下飞书"、"看下我刚标记的"、"看下群里的问题"、"我标记了"、"看最近 3 条标记"、"lark-flagged-messages"). Reads the user's most recently flagged message(s) with the chat that follows and its images, then un-flags them. Default is the latest one; the user can give a count.
 ---
 
 # lark-flagged-messages
 
-用户在飞书里给消息点「标记」，这里读出被标记的消息和它前后的聊天，看完取消标记。
+用户在飞书里给问题的第一条消息点「标记」，这里读出这条消息和它后面的聊天，看完取消标记。
 
 为什么用标记：飞书客户端复制不出群 ID；群二维码、群分享链接、「复制消息链接」里只有解析不了的口令。标记只对本人可见，自带消息和所在的群。
 
@@ -37,7 +37,8 @@ description: Use when the user points at something in Feishu (飞书 / Lark) cha
 | 参数 | 默认 | 什么时候改 |
 |---|---|---|
 | `-n` | 1 | 用户说了数量（"最近 3 条"、"我标了两条"） |
-| `--context` | 30 | 被标记消息前后各取多少分钟。上下文不够看懂问题时调大，如 `--context 120` |
+| `--after` | 60 | 从被标记的消息起往后取多少分钟。讨论拖得久、没读到结尾时调大，如 `--after 240` |
+| `--before` | 0 | 往前取多少分钟。用户标记的一般就是问题的第一条，所以默认不往前；只有读出来明显缺前因时才加 |
 | `--hours` | 24 | 只认最近多少小时内的标记。用户明确要看更早的标记时才放宽 |
 
 ## 注意
